@@ -105,6 +105,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shopProducts => 'تسوق المنتجات';
 
   @override
+  String get noProductsAvailable => 'لا تتوفر منتجات في الوقت الحالي.';
+
+  @override
   String get continueShopping => 'متابعة التسوق';
 
   @override

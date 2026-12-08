@@ -105,6 +105,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopProducts => 'Shop products';
 
   @override
+  String get noProductsAvailable => 'No products are available right now.';
+
+  @override
   String get continueShopping => 'Continue shopping';
 
   @override

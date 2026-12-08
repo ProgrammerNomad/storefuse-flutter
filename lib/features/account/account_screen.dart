@@ -51,6 +51,12 @@ class AccountScreen extends ConsumerWidget {
                     onPressed: () => context.push('/auth/login'),
                     child: Text(context.l10n.signIn),
                   ),
+                  const SizedBox(height: 8),
+                  TextButton.icon(
+                    onPressed: () => context.push('/settings'),
+                    icon: const Icon(Icons.settings_outlined),
+                    label: Text(context.l10n.settings),
+                  ),
                 ],
               ),
             );

@@ -436,8 +436,7 @@ class _EmptyCatalogHint extends ConsumerWidget {
         child: Padding(
           padding: EdgeInsets.all(16),
           child: Text(
-            'No products are visible yet. Seed the store with '
-            'storefuse-bridge/scripts/local-fixtures.php or add catalog items in WooCommerce.',
+            context.l10n.noProductsAvailable,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         ),

@@ -210,7 +210,7 @@ class _AppDrawer extends ConsumerWidget {
                     item['href']?.toString() ?? '',
                   );
                   if (route != null) {
-                    context.push(route);
+                    context.go(route);
                   }
                 },
               ),

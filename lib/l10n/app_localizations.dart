@@ -284,6 +284,12 @@ abstract class AppLocalizations {
   /// **'Shop products'**
   String get shopProducts;
 
+  /// No description provided for @noProductsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No products are available right now.'**
+  String get noProductsAvailable;
+
   /// No description provided for @continueShopping.
   ///
   /// In en, this message translates to:
