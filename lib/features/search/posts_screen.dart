@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,16 +26,16 @@ class _PostsScreenState extends ConsumerState<PostsScreen> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'Blog',
+      title: context.l10n.blog,
       body: RefreshIndicator(
         onRefresh: () async => _listKey.currentState?.refresh(),
         child: PaginatedListView(
           key: _listKey,
-          physics: const AlwaysScrollableScrollPhysics(),
-          emptyTitle: 'No posts yet',
+          physics: AlwaysScrollableScrollPhysics(),
+          emptyTitle: context.l10n.noPostsYet,
           loadPage: (page) =>
               ref.read(catalogRepositoryProvider).postsPage(page: page),
-          separatorBuilder: (_, _) => const Divider(height: 1),
+          separatorBuilder: (_, _) => Divider(height: 1),
           itemBuilder: (context, post, index) {
             final slug = post['slug'] as String? ?? '';
             final title = post['title'] as String? ?? slug;
@@ -110,13 +111,13 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'Post',
+      title: context.l10n.post,
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : _error != null
           ? ErrorView(message: _error.toString(), onRetry: _load)
           : ListView(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.all(16),
               children: [
                 Text(
                   _post?['title']?.toString() ?? widget.slug,
@@ -124,7 +125,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                 ),
                 if (_post?['date'] != null)
                   Padding(
-                    padding: const EdgeInsets.only(top: 4, bottom: 12),
+                    padding: EdgeInsets.only(top: 4, bottom: 12),
                     child: Text(_post!['date'].toString()),
                   ),
                 StoreHtml(html: _post?['content']?.toString() ?? ''),

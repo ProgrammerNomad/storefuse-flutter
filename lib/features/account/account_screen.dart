@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -22,9 +23,9 @@ class AccountScreen extends ConsumerWidget {
     final loggedIn = ref.watch(isLoggedInProvider);
 
     return AppScaffold(
-      title: 'Account',
+      title: context.l10n.account,
       body: session.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => Center(child: CircularProgressIndicator()),
         error: (e, _) {
           if (e is AuthSessionUnavailableException) {
             return ErrorView(
@@ -44,11 +45,11 @@ class AccountScreen extends ConsumerWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text('Sign in to manage your account'),
-                  const SizedBox(height: 12),
+                  Text(context.l10n.signInToManageYourAccount),
+                  SizedBox(height: 12),
                   FilledButton(
                     onPressed: () => context.push('/auth/login'),
-                    child: const Text('Sign in'),
+                    child: Text(context.l10n.signIn),
                   ),
                 ],
               ),
@@ -57,60 +58,63 @@ class AccountScreen extends ConsumerWidget {
           return ListView(
             children: [
               ListTile(
-                title: Text(me?['display_name']?.toString() ?? 'Account'),
+                title: Text(
+                  me?['display_name']?.toString() ?? context.l10n.account,
+                ),
                 subtitle: Text(me?['email']?.toString() ?? ''),
               ),
               if (modules['orders'] != false)
                 ListTile(
-                  leading: const Icon(Icons.receipt_long_outlined),
-                  title: const Text('Orders'),
+                  leading: Icon(Icons.receipt_long_outlined),
+                  title: Text(context.l10n.orders),
                   onTap: () => context.push('/orders'),
                 ),
               if (modules['account'] != false)
                 ListTile(
-                  leading: const Icon(Icons.person_outline),
-                  title: const Text('Edit profile'),
+                  leading: Icon(Icons.person_outline),
+                  title: Text(context.l10n.editProfile),
                   onTap: () => context.push('/account/edit-profile'),
                 ),
               if (modules['account'] != false)
                 ListTile(
-                  leading: const Icon(Icons.lock_outline),
-                  title: const Text('Change password'),
+                  leading: Icon(Icons.lock_outline),
+                  title: Text(context.l10n.changePassword),
                   onTap: () => context.push('/account/change-password'),
                 ),
               if (modules['addresses'] != false)
                 ListTile(
-                  leading: const Icon(Icons.location_on_outlined),
-                  title: const Text('Addresses'),
+                  leading: Icon(Icons.location_on_outlined),
+                  title: Text(context.l10n.addresses),
                   onTap: () => context.push('/account/addresses'),
                 ),
               if (modules['wishlist'] != false)
                 ListTile(
-                  leading: const Icon(Icons.favorite_border),
-                  title: const Text('Wishlist'),
+                  leading: Icon(Icons.favorite_border),
+                  title: Text(context.l10n.wishlist),
                   onTap: () => context.push('/account/wishlist'),
                 ),
               if (modules['downloads'] != false)
                 ListTile(
-                  leading: const Icon(Icons.download_outlined),
-                  title: const Text('Downloads'),
+                  leading: Icon(Icons.download_outlined),
+                  title: Text(context.l10n.downloads),
                   onTap: () => context.push('/account/downloads'),
                 ),
               ListTile(
-                leading: const Icon(Icons.settings_outlined),
-                title: const Text('Settings'),
+                leading: Icon(Icons.settings_outlined),
+                title: Text(context.l10n.settings),
                 onTap: () => context.push('/settings'),
               ),
               ListTile(
-                leading: const Icon(Icons.logout),
-                title: const Text('Sign out'),
+                leading: Icon(Icons.logout),
+                title: Text(context.l10n.signOut),
                 onTap: () async {
                   final ok = await showConfirmDialog(
                     context,
-                    title: 'Sign out?',
-                    message:
-                        'You will need to sign in again to access your account.',
-                    confirmLabel: 'Sign out',
+                    title: context.l10n.signOut2,
+                    message: context
+                        .l10n
+                        .youWillNeedToSignInAgainToAccessYourAccount,
+                    confirmLabel: context.l10n.signOut,
                   );
                   if (!ok) return;
                   await ref.read(authRepositoryProvider).logout();
@@ -119,18 +123,16 @@ class AccountScreen extends ConsumerWidget {
               ),
               if (modules['account'] != false)
                 ListTile(
-                  leading: const Icon(Icons.privacy_tip_outlined),
-                  title: const Text('Privacy and account deletion'),
+                  leading: Icon(Icons.privacy_tip_outlined),
+                  title: Text(context.l10n.privacyAndAccountDeletion),
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const PrivacyScreen(),
-                    ),
+                    MaterialPageRoute<void>(builder: (_) => PrivacyScreen()),
                   ),
                 ),
-              const Divider(),
+              Divider(),
               ListTile(
                 title: Text(
-                  'Version $_appVersion',
+                  context.l10n.appVersionValue(_appVersion),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ),

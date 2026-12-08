@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -44,7 +45,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Password updated')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.passwordUpdated)));
         Navigator.pop(context);
       }
     } on StoreFuseApiException catch (e) {
@@ -57,44 +58,50 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'Change password',
+      title: context.l10n.changePassword,
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16),
           children: [
             TextFormField(
               controller: _current,
-              decoration: const InputDecoration(labelText: 'Current password'),
+              decoration: InputDecoration(
+                labelText: context.l10n.currentPassword,
+              ),
               obscureText: _obscure,
-              validator: (v) => v == null || v.isEmpty ? 'Required' : null,
+              validator: (v) =>
+                  v == null || v.isEmpty ? context.l10n.required : null,
             ),
             TextFormField(
               controller: _newPassword,
-              decoration: const InputDecoration(labelText: 'New password'),
+              decoration: InputDecoration(labelText: context.l10n.newPassword),
               obscureText: _obscure,
-              validator: (v) =>
-                  v == null || v.length < 6 ? 'At least 6 characters' : null,
+              validator: (v) => v == null || v.length < 6
+                  ? context.l10n.atLeast6Characters
+                  : null,
             ),
             TextFormField(
               controller: _confirm,
-              decoration: const InputDecoration(
-                labelText: 'Confirm new password',
+              decoration: InputDecoration(
+                labelText: context.l10n.confirmNewPassword,
               ),
               obscureText: _obscure,
               validator: (v) {
-                if (v != _newPassword.text) return 'Passwords do not match';
+                if (v != _newPassword.text) {
+                  return context.l10n.passwordsDoNotMatch;
+                }
                 return null;
               },
             ),
             SwitchListTile(
-              title: const Text('Show passwords'),
+              title: Text(context.l10n.showPasswords),
               value: !_obscure,
               onChanged: (v) => setState(() => _obscure = !v),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             LoadingButton(
-              label: 'Update password',
+              label: context.l10n.updatePassword,
               loading: _loading,
               onPressed: _submit,
             ),

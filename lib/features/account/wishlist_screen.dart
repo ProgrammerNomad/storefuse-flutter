@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -36,35 +37,35 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'Wishlist',
+      title: context.l10n.wishlist,
       body: RefreshIndicator(
         onRefresh: () async => _reload(),
         child: FutureBuilder<List<JsonMap>>(
           future: _future,
           builder: (context, snapshot) {
             if (snapshot.connectionState != ConnectionState.done) {
-              return const Center(child: CircularProgressIndicator());
+              return Center(child: CircularProgressIndicator());
             }
             if (snapshot.hasError) {
               return ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
+                physics: AlwaysScrollableScrollPhysics(),
                 children: [Center(child: Text(snapshot.error.toString()))],
               );
             }
             final items = snapshot.data!;
             if (items.isEmpty) {
               return ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: const [
+                physics: AlwaysScrollableScrollPhysics(),
+                children: [
                   EmptyStateView(
-                    title: 'Wishlist is empty',
+                    title: context.l10n.wishlistIsEmpty,
                     icon: Icons.favorite_border,
                   ),
                 ],
               );
             }
             return ListView.builder(
-              physics: const AlwaysScrollableScrollPhysics(),
+              physics: AlwaysScrollableScrollPhysics(),
               itemCount: items.length,
               itemBuilder: (context, index) {
                 final item = items[index];
@@ -74,13 +75,15 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
                 final url = productThumbnailUrl(product);
                 return ListTile(
                   leading: cachedThumbnail(url: url, size: 48),
-                  title: Text(product['name']?.toString() ?? 'Product'),
+                  title: Text(
+                    product['name']?.toString() ?? context.l10n.product,
+                  ),
                   subtitle: PriceText(price: asJsonMap(product['price'])),
                   onTap: slug.isEmpty
                       ? null
                       : () => context.push('/products/$slug'),
                   trailing: IconButton(
-                    icon: const Icon(Icons.delete_outline),
+                    icon: Icon(Icons.delete_outline),
                     onPressed: () async {
                       try {
                         await ref

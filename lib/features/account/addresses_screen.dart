@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -78,8 +79,9 @@ class _AddressesScreenState extends ConsumerState<AddressesScreen> {
 
   Future<JsonMap> _load() async {
     final data = await ref.read(authRepositoryProvider).addresses();
-    final fallbackCountry =
-        await ref.read(checkoutDefaultCountryProvider.future);
+    final fallbackCountry = await ref.read(
+      checkoutDefaultCountryProvider.future,
+    );
     _applyAddress(
       data['billing'],
       billing: true,
@@ -105,8 +107,7 @@ class _AddressesScreenState extends ConsumerState<AddressesScreen> {
       _billAddress1.text = a['address_1']?.toString() ?? '';
       _billCity.text = a['city']?.toString() ?? '';
       _billPostcode.text = a['postcode']?.toString() ?? '';
-      _billCountry.value =
-          a['country']?.toString() ?? fallbackCountry;
+      _billCountry.value = a['country']?.toString() ?? fallbackCountry;
       _billState.text = a['state']?.toString() ?? '';
       _billPhone.text = a['phone']?.toString() ?? '';
     } else {
@@ -115,8 +116,7 @@ class _AddressesScreenState extends ConsumerState<AddressesScreen> {
       _shipAddress1.text = a['address_1']?.toString() ?? '';
       _shipCity.text = a['city']?.toString() ?? '';
       _shipPostcode.text = a['postcode']?.toString() ?? '';
-      _shipCountry.value =
-          a['country']?.toString() ?? fallbackCountry;
+      _shipCountry.value = a['country']?.toString() ?? fallbackCountry;
       _shipState.text = a['state']?.toString() ?? '';
     }
   }
@@ -148,9 +148,9 @@ class _AddressesScreenState extends ConsumerState<AddressesScreen> {
     try {
       await ref.read(authRepositoryProvider).updateBilling(_billingBody());
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Billing address saved')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.billingAddressSaved)),
+        );
       }
     } on StoreFuseApiException catch (e) {
       if (mounted) {
@@ -169,9 +169,9 @@ class _AddressesScreenState extends ConsumerState<AddressesScreen> {
     try {
       await ref.read(authRepositoryProvider).updateShipping(_shippingBody());
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Shipping address saved')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.shippingAddressSaved)),
+        );
       }
     } on StoreFuseApiException catch (e) {
       if (mounted) {
@@ -187,36 +187,51 @@ class _AddressesScreenState extends ConsumerState<AddressesScreen> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'Addresses',
+      title: context.l10n.addresses,
       body: FutureBuilder<JsonMap>(
         future: _future,
         builder: (context, snapshot) {
           if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(child: CircularProgressIndicator());
           }
           return ListView(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16),
             children: [
               Form(
                 key: _billingFormKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text('Billing', style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      context.l10n.billing,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     TextFormField(
                       controller: _billFirst,
-                      decoration: const InputDecoration(labelText: 'First name *'),
-                      validator: (v) => (v == null || v.trim().isEmpty) ? 'First name is required' : null,
+                      decoration: InputDecoration(
+                        labelText: context.l10n.firstName2,
+                      ),
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? context.l10n.firstNameIsRequired
+                          : null,
                     ),
                     TextFormField(
                       controller: _billLast,
-                      decoration: const InputDecoration(labelText: 'Last name *'),
-                      validator: (v) => (v == null || v.trim().isEmpty) ? 'Last name is required' : null,
+                      decoration: InputDecoration(
+                        labelText: context.l10n.lastName2,
+                      ),
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? context.l10n.lastNameIsRequired
+                          : null,
                     ),
                     TextFormField(
                       controller: _billAddress1,
-                      decoration: const InputDecoration(labelText: 'Address *'),
-                      validator: (v) => (v == null || v.trim().isEmpty) ? 'Address is required' : null,
+                      decoration: InputDecoration(
+                        labelText: context.l10n.address,
+                      ),
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? context.l10n.addressIsRequired
+                          : null,
                     ),
                     AddressFields(
                       countryController: _billCountry,
@@ -226,38 +241,55 @@ class _AddressesScreenState extends ConsumerState<AddressesScreen> {
                     ),
                     TextFormField(
                       controller: _billPhone,
-                      decoration: const InputDecoration(labelText: 'Phone'),
+                      decoration: InputDecoration(
+                        labelText: context.l10n.phone,
+                      ),
                       keyboardType: TextInputType.phone,
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     FilledButton(
                       onPressed: _saving ? null : _saveBilling,
-                      child: const Text('Save billing'),
+                      child: Text(context.l10n.saveBilling),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 32),
+              SizedBox(height: 32),
               Form(
                 key: _shippingFormKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text('Shipping', style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      context.l10n.shipping,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     TextFormField(
                       controller: _shipFirst,
-                      decoration: const InputDecoration(labelText: 'First name *'),
-                      validator: (v) => (v == null || v.trim().isEmpty) ? 'First name is required' : null,
+                      decoration: InputDecoration(
+                        labelText: context.l10n.firstName2,
+                      ),
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? context.l10n.firstNameIsRequired
+                          : null,
                     ),
                     TextFormField(
                       controller: _shipLast,
-                      decoration: const InputDecoration(labelText: 'Last name *'),
-                      validator: (v) => (v == null || v.trim().isEmpty) ? 'Last name is required' : null,
+                      decoration: InputDecoration(
+                        labelText: context.l10n.lastName2,
+                      ),
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? context.l10n.lastNameIsRequired
+                          : null,
                     ),
                     TextFormField(
                       controller: _shipAddress1,
-                      decoration: const InputDecoration(labelText: 'Address *'),
-                      validator: (v) => (v == null || v.trim().isEmpty) ? 'Address is required' : null,
+                      decoration: InputDecoration(
+                        labelText: context.l10n.address,
+                      ),
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? context.l10n.addressIsRequired
+                          : null,
                     ),
                     AddressFields(
                       countryController: _shipCountry,
@@ -265,10 +297,10 @@ class _AddressesScreenState extends ConsumerState<AddressesScreen> {
                       cityController: _shipCity,
                       stateController: _shipState,
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     FilledButton(
                       onPressed: _saving ? null : _saveShipping,
-                      child: const Text('Save shipping'),
+                      child: Text(context.l10n.saveShipping),
                     ),
                   ],
                 ),

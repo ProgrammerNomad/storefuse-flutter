@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 
 import '../../features/bootstrap/app_ui_config.dart';
@@ -17,7 +18,7 @@ class PaginatedProductCatalog extends StatefulWidget {
     required this.loadPage,
     required this.catalogConfig,
     required this.cardConfig,
-    this.emptyTitle = 'Nothing here yet',
+    this.emptyTitle,
     this.emptyMessage,
     this.padding,
     this.physics,
@@ -27,7 +28,7 @@ class PaginatedProductCatalog extends StatefulWidget {
   final PaginatedPageLoader loadPage;
   final CatalogListUiConfig catalogConfig;
   final ProductCardUiConfig cardConfig;
-  final String emptyTitle;
+  final String? emptyTitle;
   final String? emptyMessage;
   final EdgeInsetsGeometry? padding;
   final ScrollPhysics? physics;
@@ -46,6 +47,7 @@ class PaginatedProductCatalogState extends State<PaginatedProductCatalog> {
   var _initialLoading = true;
   var _loadingMore = false;
   Object? _error;
+  int _generation = 0;
 
   @override
   void initState() {
@@ -84,15 +86,17 @@ class PaginatedProductCatalogState extends State<PaginatedProductCatalog> {
   }
 
   Future<void> _loadFirstPage() async {
+    final generation = ++_generation;
     setState(() {
       _initialLoading = true;
+      _loadingMore = false;
       _error = null;
       _items.clear();
       _page = 1;
     });
     try {
       final result = await widget.loadPage(1);
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       setState(() {
         _items.addAll(result.items);
         _totalPages = result.meta.totalPages <= 0 ? 1 : result.meta.totalPages;
@@ -100,7 +104,7 @@ class PaginatedProductCatalogState extends State<PaginatedProductCatalog> {
         _initialLoading = false;
       });
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       setState(() {
         _error = e;
         _initialLoading = false;
@@ -110,11 +114,12 @@ class PaginatedProductCatalogState extends State<PaginatedProductCatalog> {
 
   Future<void> _loadNextPage() async {
     if (_page >= _totalPages) return;
+    final generation = _generation;
     setState(() => _loadingMore = true);
     try {
       final next = _page + 1;
       final result = await widget.loadPage(next);
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       setState(() {
         _items.addAll(result.items);
         _totalPages = result.meta.totalPages <= 0
@@ -124,7 +129,7 @@ class PaginatedProductCatalogState extends State<PaginatedProductCatalog> {
         _loadingMore = false;
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       setState(() => _loadingMore = false);
     }
   }
@@ -133,10 +138,7 @@ class PaginatedProductCatalogState extends State<PaginatedProductCatalog> {
     if (widget.catalogConfig.layout == CatalogLayout.list) {
       return ProductListTile(product: product);
     }
-    return ProductCard(
-      product: product,
-      cardConfig: widget.cardConfig,
-    );
+    return ProductCard(product: product, cardConfig: widget.cardConfig);
   }
 
   @override
@@ -149,7 +151,7 @@ class PaginatedProductCatalogState extends State<PaginatedProductCatalog> {
     }
     if (_items.isEmpty) {
       return EmptyStateView(
-        title: widget.emptyTitle,
+        title: widget.emptyTitle ?? context.l10n.nothingHereYet,
         message: widget.emptyMessage,
       );
     }

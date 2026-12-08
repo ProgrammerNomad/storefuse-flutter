@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
 import 'app_localizations_en.dart';
 
 // ignore_for_file: type=lint
@@ -92,7 +93,10 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en'),
+  ];
 
   /// No description provided for @home.
   ///
@@ -141,6 +145,1531 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @languageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your store language. Your cart and sign-in are kept.'**
+  String get languageDescription;
+
+  /// No description provided for @languageChangeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change the language. Check your connection and try again.'**
+  String get languageChangeFailed;
+
+  /// No description provided for @appVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'App version'**
+  String get appVersion;
+
+  /// No description provided for @connectedStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected store'**
+  String get connectedStore;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @storeDarkTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark theme is set by this store.'**
+  String get storeDarkTheme;
+
+  /// No description provided for @storeLightTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Light theme is set by this store.'**
+  String get storeLightTheme;
+
+  /// No description provided for @darkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get darkMode;
+
+  /// No description provided for @darkModeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Use dark theme on this device.'**
+  String get darkModeDescription;
+
+  /// No description provided for @products.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get products;
+
+  /// No description provided for @product.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get product;
+
+  /// No description provided for @categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categories;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @addToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get addToCart;
+
+  /// No description provided for @addedToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to cart'**
+  String get addedToCart;
+
+  /// No description provided for @addedToWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to wishlist'**
+  String get addedToWishlist;
+
+  /// No description provided for @removedFromWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from wishlist'**
+  String get removedFromWishlist;
+
+  /// No description provided for @wishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist'**
+  String get wishlist;
+
+  /// No description provided for @wishlistIsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist is empty'**
+  String get wishlistIsEmpty;
+
+  /// No description provided for @yourCartIsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get yourCartIsEmpty;
+
+  /// No description provided for @shopProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop products'**
+  String get shopProducts;
+
+  /// No description provided for @continueShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue shopping'**
+  String get continueShopping;
+
+  /// No description provided for @continueToCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to checkout'**
+  String get continueToCheckout;
+
+  /// No description provided for @subtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get subtotal;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @totals.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals'**
+  String get totals;
+
+  /// No description provided for @tax.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get tax;
+
+  /// No description provided for @shipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping'**
+  String get shipping;
+
+  /// No description provided for @discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discount;
+
+  /// No description provided for @couponCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon code'**
+  String get couponCode;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @required.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get required;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @firstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get firstName;
+
+  /// No description provided for @firstName2.
+  ///
+  /// In en, this message translates to:
+  /// **'First name *'**
+  String get firstName2;
+
+  /// No description provided for @lastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get lastName;
+
+  /// No description provided for @lastName2.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name *'**
+  String get lastName2;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phone;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address *'**
+  String get address;
+
+  /// No description provided for @city.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get city;
+
+  /// No description provided for @state.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get state;
+
+  /// No description provided for @country.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get country;
+
+  /// No description provided for @countryIsoCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Country (ISO code)'**
+  String get countryIsoCode;
+
+  /// No description provided for @postcodePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Postcode / PIN'**
+  String get postcodePin;
+
+  /// No description provided for @pincodePostalCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Pincode / postal code'**
+  String get pincodePostalCode;
+
+  /// No description provided for @billing.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing'**
+  String get billing;
+
+  /// No description provided for @billingAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing address'**
+  String get billingAddress;
+
+  /// No description provided for @billingAddressSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing address saved'**
+  String get billingAddressSaved;
+
+  /// No description provided for @shippingAddressSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping address saved'**
+  String get shippingAddressSaved;
+
+  /// No description provided for @saveBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Save billing'**
+  String get saveBilling;
+
+  /// No description provided for @saveShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Save shipping'**
+  String get saveShipping;
+
+  /// No description provided for @deliverToADifferentAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver to a different address'**
+  String get deliverToADifferentAddress;
+
+  /// No description provided for @addressIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Address is required'**
+  String get addressIsRequired;
+
+  /// No description provided for @emailIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required'**
+  String get emailIsRequired;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email required'**
+  String get emailRequired;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email'**
+  String get invalidEmail;
+
+  /// No description provided for @enterAValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get enterAValidEmail;
+
+  /// No description provided for @firstNameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'First name is required'**
+  String get firstNameIsRequired;
+
+  /// No description provided for @lastNameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name is required'**
+  String get lastNameIsRequired;
+
+  /// No description provided for @passwordIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required'**
+  String get passwordIsRequired;
+
+  /// No description provided for @passwordMustBeAtLeast6Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters'**
+  String get passwordMustBeAtLeast6Characters;
+
+  /// No description provided for @atLeast6Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 characters'**
+  String get atLeast6Characters;
+
+  /// No description provided for @min6Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Min 6 characters'**
+  String get min6Characters;
+
+  /// No description provided for @min3Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Min 3 characters'**
+  String get min3Characters;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @passwordsMustMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords must match'**
+  String get passwordsMustMatch;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @signOut2.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOut2;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @register.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get register;
+
+  /// No description provided for @alreadyHaveAnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get alreadyHaveAnAccount;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @showPasswords.
+  ///
+  /// In en, this message translates to:
+  /// **'Show passwords'**
+  String get showPasswords;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password'**
+  String get forgotPassword;
+
+  /// No description provided for @forgotPassword2.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword2;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetPassword;
+
+  /// No description provided for @sendResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get sendResetLink;
+
+  /// No description provided for @ifAnAccountExistsCheckYourEmailForResetInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists, check your email for reset instructions.'**
+  String get ifAnAccountExistsCheckYourEmailForResetInstructions;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get currentPassword;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// No description provided for @confirmNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get confirmNewPassword;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get changePassword;
+
+  /// No description provided for @updatePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Update password'**
+  String get updatePassword;
+
+  /// No description provided for @passwordUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated'**
+  String get passwordUpdated;
+
+  /// No description provided for @passwordUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated successfully'**
+  String get passwordUpdatedSuccessfully;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated'**
+  String get profileUpdated;
+
+  /// No description provided for @addresses.
+  ///
+  /// In en, this message translates to:
+  /// **'Addresses'**
+  String get addresses;
+
+  /// No description provided for @downloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads'**
+  String get downloads;
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
+  /// No description provided for @noDownloadsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No downloads available'**
+  String get noDownloadsAvailable;
+
+  /// No description provided for @couldNotOpenDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open download.'**
+  String get couldNotOpenDownload;
+
+  /// No description provided for @signInToManageYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to manage your account'**
+  String get signInToManageYourAccount;
+
+  /// No description provided for @signInToViewOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to view orders'**
+  String get signInToViewOrders;
+
+  /// No description provided for @signInForFasterCheckoutSavedAddressesAndOrderTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in for faster checkout, saved addresses, and order tracking.'**
+  String get signInForFasterCheckoutSavedAddressesAndOrderTracking;
+
+  /// No description provided for @signInToUseYourSavedAddressesAndSpeedUpCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to use your saved addresses and speed up checkout.'**
+  String get signInToUseYourSavedAddressesAndSpeedUpCheckout;
+
+  /// No description provided for @youWillNeedToSignInAgainToAccessYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to sign in again to access your account.'**
+  String get youWillNeedToSignInAgainToAccessYourAccount;
+
+  /// No description provided for @orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get orders;
+
+  /// No description provided for @order.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get order;
+
+  /// No description provided for @orderReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Order received'**
+  String get orderReceived;
+
+  /// No description provided for @orderStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Order status'**
+  String get orderStatus;
+
+  /// No description provided for @orderStatus2.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Status'**
+  String get orderStatus2;
+
+  /// No description provided for @orderTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Tracking'**
+  String get orderTracking;
+
+  /// No description provided for @orderNotesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Order notes (optional)'**
+  String get orderNotesOptional;
+
+  /// No description provided for @noOrdersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet'**
+  String get noOrdersYet;
+
+  /// No description provided for @reorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder'**
+  String get reorder;
+
+  /// No description provided for @cancelOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order?'**
+  String get cancelOrder;
+
+  /// No description provided for @thisWillRequestCancellationForThisOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'This will request cancellation for this order.'**
+  String get thisWillRequestCancellationForThisOrder;
+
+  /// No description provided for @orderCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Cancelled'**
+  String get orderCancelled;
+
+  /// No description provided for @thisOrderHasBeenCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This order has been cancelled.'**
+  String get thisOrderHasBeenCancelled;
+
+  /// No description provided for @orderRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Refunded'**
+  String get orderRefunded;
+
+  /// No description provided for @aRefundHasBeenProcessedForThisOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'A refund has been processed for this order.'**
+  String get aRefundHasBeenProcessedForThisOrder;
+
+  /// No description provided for @returnReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Return reason'**
+  String get returnReason;
+
+  /// No description provided for @whyAreYouReturning.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you returning?'**
+  String get whyAreYouReturning;
+
+  /// No description provided for @returnRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Return requested'**
+  String get returnRequested;
+
+  /// No description provided for @placed.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get placed;
+
+  /// No description provided for @processing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing'**
+  String get processing;
+
+  /// No description provided for @preparingItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing items'**
+  String get preparingItems;
+
+  /// No description provided for @shipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipped'**
+  String get shipped;
+
+  /// No description provided for @onTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get onTheWay;
+
+  /// No description provided for @delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get delivered;
+
+  /// No description provided for @packageReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Package received'**
+  String get packageReceived;
+
+  /// No description provided for @tracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking'**
+  String get tracking;
+
+  /// No description provided for @trackPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Track Package'**
+  String get trackPackage;
+
+  /// No description provided for @trackingInformationIsNotAvailableYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking information is not available yet.'**
+  String get trackingInformationIsNotAvailableYet;
+
+  /// No description provided for @invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get invoice;
+
+  /// No description provided for @invoiceNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice not available.'**
+  String get invoiceNotAvailable;
+
+  /// No description provided for @items.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get items;
+
+  /// No description provided for @item.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get item;
+
+  /// No description provided for @itemsAddedToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Items added to cart'**
+  String get itemsAddedToCart;
+
+  /// No description provided for @secureCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure checkout'**
+  String get secureCheckout;
+
+  /// No description provided for @placeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place order'**
+  String get placeOrder;
+
+  /// No description provided for @reviewDeliveryAndTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Review delivery and total'**
+  String get reviewDeliveryAndTotal;
+
+  /// No description provided for @reviewDeliveryOptionsAndTheUpdatedTotalBeforePlacingYourOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Review delivery options and the updated total before placing your order.'**
+  String get reviewDeliveryOptionsAndTheUpdatedTotalBeforePlacingYourOrder;
+
+  /// No description provided for @selectAPaymentMethodAndAcceptTheStoreTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a payment method and accept the store terms.'**
+  String get selectAPaymentMethodAndAcceptTheStoreTerms;
+
+  /// No description provided for @iAgreeToTheTermsAndConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the terms and conditions'**
+  String get iAgreeToTheTermsAndConditions;
+
+  /// No description provided for @termsAndConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and conditions'**
+  String get termsAndConditions;
+
+  /// No description provided for @termsAndConditions2.
+  ///
+  /// In en, this message translates to:
+  /// **'terms and conditions'**
+  String get termsAndConditions2;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @completeThisPaymentOnTheStoreWebsiteCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete this payment on the store website checkout.'**
+  String get completeThisPaymentOnTheStoreWebsiteCheckout;
+
+  /// No description provided for @awaitingPaymentConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting payment confirmation'**
+  String get awaitingPaymentConfirmation;
+
+  /// No description provided for @paymentWasNotCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment was not completed'**
+  String get paymentWasNotCompleted;
+
+  /// No description provided for @recoverPreviousCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover previous checkout'**
+  String get recoverPreviousCheckout;
+
+  /// No description provided for @recoverPreviousOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover previous order'**
+  String get recoverPreviousOrder;
+
+  /// No description provided for @viewYourLatestOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'View your latest order'**
+  String get viewYourLatestOrder;
+
+  /// No description provided for @checkThePreviousAttemptBeforePlacingAnotherOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the previous attempt before placing another order.'**
+  String get checkThePreviousAttemptBeforePlacingAnotherOrder;
+
+  /// No description provided for @orderRecoveryIsPendingCheckYourOrdersBeforeRetrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Order recovery is pending. Check your orders before retrying.'**
+  String get orderRecoveryIsPendingCheckYourOrdersBeforeRetrying;
+
+  /// No description provided for @orderRecoveryIsPendingContactTheStoreBeforePlacingAnotherOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order recovery is pending. Contact the store before placing another order.'**
+  String get orderRecoveryIsPendingContactTheStoreBeforePlacingAnotherOrder;
+
+  /// No description provided for @weCouldNotVerifyTheOrderYetCheckYourOrdersBeforeTryingAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not verify the order yet. Check your orders before trying again.'**
+  String get weCouldNotVerifyTheOrderYetCheckYourOrdersBeforeTryingAgain;
+
+  /// No description provided for @checkDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Check delivery'**
+  String get checkDelivery;
+
+  /// No description provided for @check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get check;
+
+  /// No description provided for @deliveryIsUnavailableForThisAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery is unavailable for this address.'**
+  String get deliveryIsUnavailableForThisAddress;
+
+  /// No description provided for @thisPincodeMayNotBeServiceable.
+  ///
+  /// In en, this message translates to:
+  /// **'This pincode may not be serviceable.'**
+  String get thisPincodeMayNotBeServiceable;
+
+  /// No description provided for @youQualifyForFreeShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'You qualify for free shipping!'**
+  String get youQualifyForFreeShipping;
+
+  /// No description provided for @inStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get inStock;
+
+  /// No description provided for @outOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get outOfStock;
+
+  /// No description provided for @sale.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale'**
+  String get sale;
+
+  /// No description provided for @selectAllOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all options'**
+  String get selectAllOptions;
+
+  /// No description provided for @option.
+  ///
+  /// In en, this message translates to:
+  /// **'Option'**
+  String get option;
+
+  /// No description provided for @shareProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Share product'**
+  String get shareProduct;
+
+  /// No description provided for @relatedProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Related products'**
+  String get relatedProducts;
+
+  /// No description provided for @reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviews;
+
+  /// No description provided for @yourReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review'**
+  String get yourReview;
+
+  /// No description provided for @submitReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit review'**
+  String get submitReview;
+
+  /// No description provided for @reviewSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Review submitted'**
+  String get reviewSubmitted;
+
+  /// No description provided for @noReviewsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet.'**
+  String get noReviewsYet;
+
+  /// No description provided for @couldNotLoadReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load reviews.'**
+  String get couldNotLoadReviews;
+
+  /// No description provided for @customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get customer;
+
+  /// No description provided for @verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get verified;
+
+  /// No description provided for @notifyMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me'**
+  String get notifyMe;
+
+  /// No description provided for @notifyMeWhenBackInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me when back in stock'**
+  String get notifyMeWhenBackInStock;
+
+  /// No description provided for @iAgreeToReceiveBackInStockEmails.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to receive back-in-stock emails'**
+  String get iAgreeToReceiveBackInStockEmails;
+
+  /// No description provided for @signupRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Signup recorded.'**
+  String get signupRecorded;
+
+  /// No description provided for @bestSellers.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Sellers'**
+  String get bestSellers;
+
+  /// No description provided for @newArrivals.
+  ///
+  /// In en, this message translates to:
+  /// **'New Arrivals'**
+  String get newArrivals;
+
+  /// No description provided for @noProductsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No products yet'**
+  String get noProductsYet;
+
+  /// No description provided for @nothingHereYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get nothingHereYet;
+
+  /// No description provided for @checkBackSoonForNewItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Check back soon for new items.'**
+  String get checkBackSoonForNewItems;
+
+  /// No description provided for @noCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories.'**
+  String get noCategories;
+
+  /// No description provided for @sortFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort & filter'**
+  String get sortFilter;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filter;
+
+  /// No description provided for @recommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get recommended;
+
+  /// No description provided for @newest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get newest;
+
+  /// No description provided for @price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get price;
+
+  /// No description provided for @popularity.
+  ///
+  /// In en, this message translates to:
+  /// **'Popularity'**
+  String get popularity;
+
+  /// No description provided for @rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get rating;
+
+  /// No description provided for @highestNewestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest / newest first'**
+  String get highestNewestFirst;
+
+  /// No description provided for @lowestOldestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest / oldest first'**
+  String get lowestOldestFirst;
+
+  /// No description provided for @onSaleOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'On sale only'**
+  String get onSaleOnly;
+
+  /// No description provided for @minPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Min price'**
+  String get minPrice;
+
+  /// No description provided for @maxPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Max price'**
+  String get maxPrice;
+
+  /// No description provided for @searchProductsMin2Chars.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products (min 2 chars)'**
+  String get searchProductsMin2Chars;
+
+  /// No description provided for @searchProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products...'**
+  String get searchProducts;
+
+  /// No description provided for @trendingSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Trending Searches'**
+  String get trendingSearches;
+
+  /// No description provided for @startTypingToSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Start typing to search'**
+  String get startTypingToSearch;
+
+  /// No description provided for @enterAtLeast2Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least 2 characters.'**
+  String get enterAtLeast2Characters;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get noResults;
+
+  /// No description provided for @tryADifferentSearchTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search term.'**
+  String get tryADifferentSearchTerm;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get loadMore;
+
+  /// No description provided for @blog.
+  ///
+  /// In en, this message translates to:
+  /// **'Blog'**
+  String get blog;
+
+  /// No description provided for @post.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get post;
+
+  /// No description provided for @noPostsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts yet'**
+  String get noPostsYet;
+
+  /// No description provided for @aboutAndSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'About and support'**
+  String get aboutAndSupport;
+
+  /// No description provided for @contactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get contactSupport;
+
+  /// No description provided for @privacyAndAccountDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and account deletion'**
+  String get privacyAndAccountDeletion;
+
+  /// No description provided for @accountDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion'**
+  String get accountDeletion;
+
+  /// No description provided for @requestAccountDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Request account deletion'**
+  String get requestAccountDeletion;
+
+  /// No description provided for @requestAccountDeletion2.
+  ///
+  /// In en, this message translates to:
+  /// **'Request account deletion?'**
+  String get requestAccountDeletion2;
+
+  /// No description provided for @requestDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Request deletion'**
+  String get requestDeletion;
+
+  /// No description provided for @requestReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Request received.'**
+  String get requestReceived;
+
+  /// No description provided for @youCanRequestDeletionFromHereTheStoreProcessesRequestsThroughItsPrivacyToolsDeletingTheAppAloneDoesNotDeleteYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'You can request deletion from here. The store processes requests through its privacy tools. Deleting the app alone does not delete your account.'**
+  String
+  get youCanRequestDeletionFromHereTheStoreProcessesRequestsThroughItsPrivacyToolsDeletingTheAppAloneDoesNotDeleteYourAccount;
+
+  /// No description provided for @sessionEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Session ended'**
+  String get sessionEnded;
+
+  /// No description provided for @sessionExpiredPleaseSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired. Please sign in again.'**
+  String get sessionExpiredPleaseSignInAgain;
+
+  /// No description provided for @cartSessionExpiredPullToRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart session expired. Pull to refresh.'**
+  String get cartSessionExpiredPullToRefresh;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get somethingWentWrong;
+
+  /// No description provided for @somethingWentWrong2.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong.'**
+  String get somethingWentWrong2;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @youAreOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline'**
+  String get youAreOffline;
+
+  /// No description provided for @youAppearToBeOfflineCheckYourConnectionAndTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'You appear to be offline. Check your connection and try again.'**
+  String get youAppearToBeOfflineCheckYourConnectionAndTryAgain;
+
+  /// No description provided for @weCouldNotReachTheStoreTryAgainInAMoment.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not reach the store. Try again in a moment.'**
+  String get weCouldNotReachTheStoreTryAgainInAMoment;
+
+  /// No description provided for @unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get unavailable;
+
+  /// No description provided for @thisFeatureIsUnavailableReturnHome.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is unavailable. Return home'**
+  String get thisFeatureIsUnavailableReturnHome;
+
+  /// No description provided for @takingTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking too long?'**
+  String get takingTooLong;
+
+  /// No description provided for @updateTheStorefuseBridgePluginOnWordpress.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the StoreFuse Bridge plugin on WordPress.'**
+  String get updateTheStorefuseBridgePluginOnWordpress;
+
+  /// No description provided for @returnOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get returnOrder;
+
+  /// No description provided for @defaultOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get defaultOption;
+
+  /// No description provided for @quantityValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty: {value}'**
+  String quantityValue(String value);
+
+  /// No description provided for @orderNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order #{value}'**
+  String orderNumber(String value);
+
+  /// No description provided for @formattedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {value}'**
+  String formattedTotal(String value);
+
+  /// No description provided for @productCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No products} =1{1 product} other{{count} products}}'**
+  String productCount(int count);
+
+  /// No description provided for @shipmentNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipment {value}'**
+  String shipmentNumber(String value);
+
+  /// No description provided for @appVersionValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {value}'**
+  String appVersionValue(String value);
+
+  /// No description provided for @welcomeToStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to {value}'**
+  String welcomeToStore(String value);
+
+  /// No description provided for @loadSectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load {value}'**
+  String loadSectionFailed(String value);
+
+  /// No description provided for @averageRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Average rating: {value}'**
+  String averageRating(String value);
+
+  /// No description provided for @deliveryAvailableTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery available to {value}'**
+  String deliveryAvailableTo(String value);
+
+  /// No description provided for @deliveryUnavailableTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery may not be available to {value}'**
+  String deliveryUnavailableTo(String value);
+
+  /// No description provided for @freeShippingRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {value} more for free shipping'**
+  String freeShippingRemaining(String value);
+
+  /// No description provided for @carrierValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier: {value}'**
+  String carrierValue(String value);
+
+  /// No description provided for @originalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Original price {value}'**
+  String originalPrice(String value);
+
+  /// No description provided for @accountValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Account: {value}'**
+  String accountValue(String value);
+
+  /// No description provided for @downloadsRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: {value}'**
+  String downloadsRemaining(String value);
 }
 
 class _AppLocalizationsDelegate
@@ -154,7 +1683,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+      <String>['ar', 'en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -163,6 +1692,8 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
     case 'en':
       return AppLocalizationsEn();
   }

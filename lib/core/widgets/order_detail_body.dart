@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 
 import '../models/address.dart';
@@ -18,13 +19,13 @@ class OrderDetailBody extends StatelessWidget {
     final shipping = Address.fromJson(asJsonMap(order['shipping']) ?? {});
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(16),
       children: [
         Row(
           children: [
             Expanded(
               child: Text(
-                'Order #${order['number'] ?? order['id']}',
+                context.l10n.orderNumber((order['number'] ?? order['id']).toString()),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
@@ -33,12 +34,15 @@ class OrderDetailBody extends StatelessWidget {
         ),
         if (order['date_created'] != null)
           Padding(
-            padding: const EdgeInsets.only(top: 4),
+            padding: EdgeInsets.only(top: 4),
             child: Text(order['date_created'].toString()),
           ),
-        const SizedBox(height: 20),
-        Text('Items', style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 8),
+        SizedBox(height: 20),
+        Text(
+          context.l10n.items,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        SizedBox(height: 8),
         ...items.map((line) {
           final product = asJsonMap(line['product']);
           final thumb = product != null
@@ -48,27 +52,36 @@ class OrderDetailBody extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             leading: thumb != null
                 ? Image.network(thumb, width: 48, height: 48, fit: BoxFit.cover)
-                : const Icon(Icons.shopping_bag_outlined),
-            title: Text(line['name']?.toString() ?? 'Item'),
-            subtitle: Text('Qty: ${line['quantity']}'),
+                : Icon(Icons.shopping_bag_outlined),
+            title: Text(line['name']?.toString() ?? context.l10n.item),
+            subtitle: Text(context.l10n.quantityValue(line['quantity'].toString())),
             trailing: PriceText(
               price: asJsonMap(line['total'] ?? line['subtotal']),
             ),
           );
         }),
-        const Divider(height: 32),
+        Divider(height: 32),
         if (totals != null) ...[
-          Text('Totals', style: Theme.of(context).textTheme.titleMedium),
-          _totalRow('Subtotal', totals['subtotal']),
-          _totalRow('Shipping', totals['shipping']),
-          _totalRow('Tax', totals['tax']),
-          _totalRow('Total', totals['total'], bold: true),
-          const SizedBox(height: 16),
+          Text(
+            context.l10n.totals,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          _totalRow(context.l10n.subtotal, totals['subtotal']),
+          _totalRow(context.l10n.shipping, totals['shipping']),
+          _totalRow(context.l10n.tax, totals['tax']),
+          _totalRow(context.l10n.total, totals['total'], bold: true),
+          SizedBox(height: 16),
         ],
-        Text('Billing', style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          context.l10n.billing,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         Text(billing.formattedLines),
-        const SizedBox(height: 12),
-        Text('Shipping', style: Theme.of(context).textTheme.titleMedium),
+        SizedBox(height: 12),
+        Text(
+          context.l10n.shipping,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         Text(shipping.formattedLines),
       ],
     );
@@ -76,13 +89,13 @@ class OrderDetailBody extends StatelessWidget {
 
   Widget _totalRow(String label, dynamic price, {bool bold = false}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: EdgeInsets.symmetric(vertical: 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             label,
-            style: bold ? const TextStyle(fontWeight: FontWeight.bold) : null,
+            style: bold ? TextStyle(fontWeight: FontWeight.bold) : null,
           ),
           PriceText(price: asJsonMap(price)),
         ],

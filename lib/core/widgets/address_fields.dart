@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -68,7 +69,7 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
       if (!mounted) return;
       if (data['is_serviceable'] == false) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('This pincode may not be serviceable.')),
+          SnackBar(content: Text(context.l10n.thisPincodeMayNotBeServiceable)),
         );
       }
     } on StoreFuseApiException catch (e) {
@@ -91,7 +92,7 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (utilsEnabled && _loadingCountries)
-          const LinearProgressIndicator()
+          LinearProgressIndicator()
         else if (utilsEnabled && _countries.isNotEmpty)
           ValueListenableBuilder<String>(
             valueListenable: widget.countryController,
@@ -104,7 +105,7 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
                   : _countries.first['code']?.toString();
               return DropdownButtonFormField<String>(
                 initialValue: value,
-                decoration: const InputDecoration(labelText: 'Country'),
+                decoration: InputDecoration(labelText: context.l10n.country),
                 items: _countries
                     .map(
                       (c) => DropdownMenuItem(
@@ -127,8 +128,8 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
             builder: (context, value, _) {
               return TextFormField(
                 initialValue: value,
-                decoration: const InputDecoration(
-                  labelText: 'Country (ISO code)',
+                decoration: InputDecoration(
+                  labelText: context.l10n.countryIsoCode,
                 ),
                 onChanged: (v) => widget.countryController.value = v.trim(),
               );
@@ -137,16 +138,16 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
         TextField(
           controller: widget.postcodeController,
           decoration: InputDecoration(
-            labelText: 'Postcode / PIN',
+            labelText: context.l10n.postcodePin,
             suffixIcon: utilsEnabled
                 ? IconButton(
                     icon: _lookingUp
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Icon(Icons.search),
+                        : Icon(Icons.search),
                     onPressed: _lookingUp ? null : _lookupPincode,
                   )
                 : null,
@@ -154,11 +155,11 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
         ),
         TextField(
           controller: widget.cityController,
-          decoration: const InputDecoration(labelText: 'City'),
+          decoration: InputDecoration(labelText: context.l10n.city),
         ),
         TextField(
           controller: widget.stateController,
-          decoration: const InputDecoration(labelText: 'State'),
+          decoration: InputDecoration(labelText: context.l10n.state),
         ),
       ],
     );

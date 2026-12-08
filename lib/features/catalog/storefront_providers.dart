@@ -5,9 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/json_helpers.dart';
 import '../../core/providers/providers.dart';
 import '../bootstrap/bootstrap_provider.dart';
+import '../settings/language_provider.dart';
 import 'catalog_repository.dart';
 
 final homepageProvider = FutureProvider<JsonMap>((ref) async {
+  ref.watch(languageProvider.select((value) => value.revision));
   if (ref.watch(bootstrapProvider).valueOrNull?.modules['settings'] == false) {
     return {};
   }
@@ -16,6 +18,7 @@ final homepageProvider = FutureProvider<JsonMap>((ref) async {
 });
 
 final navigationProvider = FutureProvider<JsonMap>((ref) async {
+  ref.watch(languageProvider.select((value) => value.revision));
   if (ref.watch(bootstrapProvider).valueOrNull?.modules['settings'] == false) {
     return {};
   }

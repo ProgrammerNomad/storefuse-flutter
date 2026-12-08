@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -95,7 +96,7 @@ class _CategoryDetailScreenState extends ConsumerState<CategoryDetailScreen> {
     return AppScaffold(
       title: title,
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : _error != null
           ? ErrorView(
               message: _error.toString(),
@@ -108,15 +109,14 @@ class _CategoryDetailScreenState extends ConsumerState<CategoryDetailScreen> {
                   if (count != null)
                     SliverToBoxAdapter(
                       child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Text('$count products'),
+                        padding: EdgeInsets.all(12),
+                        child: Text(context.l10n.productCount(count)),
                       ),
                     ),
                   if (catalog.layout == CatalogLayout.list)
                     SliverList(
                       delegate: SliverChildBuilderDelegate(
-                        (_, i) =>
-                            ProductListTile(product: _products[i]),
+                        (_, i) => ProductListTile(product: _products[i]),
                         childCount: _products.length,
                       ),
                     )
@@ -139,12 +139,12 @@ class _CategoryDetailScreenState extends ConsumerState<CategoryDetailScreen> {
                   if (_page < _totalPages)
                     SliverToBoxAdapter(
                       child: Padding(
-                        padding: const EdgeInsets.all(16),
+                        padding: EdgeInsets.all(16),
                         child: _loadingMore
-                            ? const Center(child: CircularProgressIndicator())
+                            ? Center(child: CircularProgressIndicator())
                             : TextButton(
                                 onPressed: () => _load(reset: false),
-                                child: const Text('Load more'),
+                                child: Text(context.l10n.loadMore),
                               ),
                       ),
                     ),

@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -30,7 +31,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   void _onQueryChanged(String value) {
     _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 400), () {
+    _debounce = Timer(Duration(milliseconds: 400), () {
       setState(() => _query = value.trim());
     });
   }
@@ -40,22 +41,22 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final canSearch = _query.length >= 2;
     final ui = ref.watch(appUiConfigProvider);
     final catalog = ui.catalogForScreen('search');
-    final title = ui.screenTitle('search') ?? 'Search';
+    final title = ui.screenTitle('search') ?? context.l10n.search;
 
     return AppScaffold(
       title: title,
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(12),
+            padding: EdgeInsets.all(12),
             child: TextField(
               controller: _controller,
               decoration: InputDecoration(
                 hintText: ui.searchScreen.placeholder.isNotEmpty
                     ? ui.searchScreen.placeholder
-                    : 'Search products (min 2 chars)',
-                prefixIcon: const Icon(Icons.search),
-                border: const OutlineInputBorder(),
+                    : context.l10n.searchProductsMin2Chars,
+                prefixIcon: Icon(Icons.search),
+                border: OutlineInputBorder(),
               ),
               onChanged: _onQueryChanged,
             ),
@@ -63,16 +64,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           if (!canSearch)
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 children: [
                   if (ui.searchScreen.trendingTerms.isNotEmpty) ...[
                     Text(
-                      'Trending Searches',
+                      context.l10n.trendingSearches,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     Wrap(
                       spacing: 8,
                       runSpacing: 4,
@@ -87,12 +88,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                           ),
                       ],
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: 24),
                   ],
-                  const SizedBox(height: 32),
-                  const EmptyStateView(
-                    title: 'Start typing to search',
-                    message: 'Enter at least 2 characters.',
+                  SizedBox(height: 32),
+                  EmptyStateView(
+                    title: context.l10n.startTypingToSearch,
+                    message: context.l10n.enterAtLeast2Characters,
                     icon: Icons.search,
                   ),
                 ],
@@ -104,8 +105,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 key: ValueKey(_query),
                 catalogConfig: catalog,
                 cardConfig: ui.productCard,
-                emptyTitle: 'No results',
-                emptyMessage: 'Try a different search term.',
+                emptyTitle: context.l10n.noResults,
+                emptyMessage: context.l10n.tryADifferentSearchTerm,
                 loadPage: (page) => ref
                     .read(catalogRepositoryProvider)
                     .searchPage(q: _query, page: page),

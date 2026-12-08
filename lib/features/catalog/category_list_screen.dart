@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,12 +27,12 @@ class _CategoryListScreenState extends ConsumerState<CategoryListScreen> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'Categories',
+      title: context.l10n.categories,
       body: FutureBuilder<List<JsonMap>>(
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
             return ErrorView(
@@ -41,9 +42,9 @@ class _CategoryListScreenState extends ConsumerState<CategoryListScreen> {
               }),
             );
           }
-          final items = snapshot.data ?? const [];
+          final items = snapshot.data ?? [];
           if (items.isEmpty) {
-            return const Center(child: Text('No categories.'));
+            return Center(child: Text(context.l10n.noCategories));
           }
           return ListView.builder(
             itemCount: items.length,
@@ -52,7 +53,7 @@ class _CategoryListScreenState extends ConsumerState<CategoryListScreen> {
               final slug = c['slug'] as String? ?? '';
               return ListTile(
                 title: Text(c['name']?.toString() ?? slug),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: Icon(Icons.chevron_right),
                 onTap: slug.isEmpty
                     ? null
                     : () => context.push('/categories/$slug'),

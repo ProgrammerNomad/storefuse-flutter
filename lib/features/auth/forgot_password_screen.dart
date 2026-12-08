@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,9 +29,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _loading = true);
     try {
-      await ref
-          .read(authRepositoryProvider)
-          .forgotPassword(_email.text.trim());
+      await ref.read(authRepositoryProvider).forgotPassword(_email.text.trim());
       if (!mounted) return;
       setState(() => _sent = true);
     } on StoreFuseApiException catch (e) {
@@ -46,40 +45,43 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Forgot password')),
+      appBar: AppBar(title: Text(context.l10n.forgotPassword)),
       body: Form(
         key: _formKey,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               TextFormField(
                 controller: _email,
-                decoration: const InputDecoration(labelText: 'Email'),
+                decoration: InputDecoration(labelText: context.l10n.email),
                 keyboardType: TextInputType.emailAddress,
+                    textDirection: TextDirection.ltr,
                 validator: (v) {
                   final t = v?.trim() ?? '';
-                  if (t.isEmpty) return 'Email is required';
-                  if (!t.contains('@')) return 'Enter a valid email';
+                  if (t.isEmpty) return context.l10n.emailIsRequired;
+                  if (!t.contains('@')) return context.l10n.enterAValidEmail;
                   return null;
                 },
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               FilledButton(
                 onPressed: _loading ? null : _submit,
                 child: _loading
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Send reset link'),
+                    : Text(context.l10n.sendResetLink),
               ),
               if (_sent) ...[
-                const SizedBox(height: 16),
-                const Text(
-                  'If an account exists, check your email for reset instructions.',
+                SizedBox(height: 16),
+                Text(
+                  context
+                      .l10n
+                      .ifAnAccountExistsCheckYourEmailForResetInstructions,
                   textAlign: TextAlign.center,
                 ),
               ],

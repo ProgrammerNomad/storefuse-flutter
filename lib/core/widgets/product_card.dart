@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -19,13 +20,12 @@ class ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final slug = product['slug'] as String? ?? '';
-    final name = product['name'] as String? ?? 'Product';
+    final name = product['name'] as String? ?? context.l10n.product;
     final price = priceFormatted(asJsonMap(product['price']));
     final onSale = productOnSale(product);
     final regular = priceFormatted(asJsonMap(product['regular_price']));
     final stockKnown =
-        product.containsKey('is_in_stock') ||
-        product['stock_status'] != null;
+        product.containsKey('is_in_stock') || product['stock_status'] != null;
     final inStock = productInStock(product);
     final thumb = productThumbnailUrl(product);
     final rating = _productRating(product);
@@ -46,37 +46,33 @@ class ProductCard extends StatelessWidget {
                       imageUrl: thumb,
                       fit: BoxFit.cover,
                       errorWidget: (_, _, _) =>
-                          const Icon(Icons.image_not_supported_outlined),
+                          Icon(Icons.image_not_supported_outlined),
                     )
                   else
                     ColoredBox(
                       color: Theme.of(
                         context,
                       ).colorScheme.surfaceContainerHighest,
-                      child: const Icon(Icons.image_not_supported),
+                      child: Icon(Icons.image_not_supported),
                     ),
                   if (cardConfig.showSaleBadge && onSale)
-                    const Positioned(
-                      top: 8,
-                      left: 8,
-                      child: SaleBadge(),
-                    ),
+                    PositionedDirectional(top: 8, start: 8, child: SaleBadge()),
                 ],
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(8),
+              padding: EdgeInsets.all(8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(name, maxLines: 2, overflow: TextOverflow.ellipsis),
                   if (cardConfig.showRating && rating != null) ...[
-                    const SizedBox(height: 4),
+                    SizedBox(height: 4),
                     Row(
                       children: [
                         Icon(Icons.star, size: 14, color: Colors.amber[700]),
-                        const SizedBox(width: 2),
+                        SizedBox(width: 2),
                         Text(
                           rating.toStringAsFixed(1),
                           style: Theme.of(context).textTheme.bodySmall,
@@ -84,19 +80,19 @@ class ProductCard extends StatelessWidget {
                       ],
                     ),
                   ],
-                  const SizedBox(height: 4),
+                  SizedBox(height: 4),
                   Text(price, style: Theme.of(context).textTheme.titleSmall),
                   if (onSale && regular.isNotEmpty)
                     Text(
                       regular,
-                      semanticsLabel: 'Original price $regular',
+                      semanticsLabel: context.l10n.originalPrice(regular),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         decoration: TextDecoration.lineThrough,
                       ),
                     ),
                   if (cardConfig.showStockBadge && stockKnown && !inStock)
                     Text(
-                      'Out of stock',
+                      context.l10n.outOfStock,
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.error,
                       ),

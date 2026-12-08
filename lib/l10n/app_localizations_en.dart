@@ -32,4 +32,834 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageDescription =>
+      'Choose your store language. Your cart and sign-in are kept.';
+
+  @override
+  String get languageChangeFailed =>
+      'Could not change the language. Check your connection and try again.';
+
+  @override
+  String get appVersion => 'App version';
+
+  @override
+  String get connectedStore => 'Connected store';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get storeDarkTheme => 'Dark theme is set by this store.';
+
+  @override
+  String get storeLightTheme => 'Light theme is set by this store.';
+
+  @override
+  String get darkMode => 'Dark mode';
+
+  @override
+  String get darkModeDescription => 'Use dark theme on this device.';
+
+  @override
+  String get products => 'Products';
+
+  @override
+  String get product => 'Product';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get addToCart => 'Add to cart';
+
+  @override
+  String get addedToCart => 'Added to cart';
+
+  @override
+  String get addedToWishlist => 'Added to wishlist';
+
+  @override
+  String get removedFromWishlist => 'Removed from wishlist';
+
+  @override
+  String get wishlist => 'Wishlist';
+
+  @override
+  String get wishlistIsEmpty => 'Wishlist is empty';
+
+  @override
+  String get yourCartIsEmpty => 'Your cart is empty';
+
+  @override
+  String get shopProducts => 'Shop products';
+
+  @override
+  String get continueShopping => 'Continue shopping';
+
+  @override
+  String get continueToCheckout => 'Continue to checkout';
+
+  @override
+  String get subtotal => 'Subtotal';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get totals => 'Totals';
+
+  @override
+  String get tax => 'Tax';
+
+  @override
+  String get shipping => 'Shipping';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String get couponCode => 'Coupon code';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get required => 'Required';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get firstName => 'First name';
+
+  @override
+  String get firstName2 => 'First name *';
+
+  @override
+  String get lastName => 'Last name';
+
+  @override
+  String get lastName2 => 'Last name *';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get address => 'Address *';
+
+  @override
+  String get city => 'City';
+
+  @override
+  String get state => 'State';
+
+  @override
+  String get country => 'Country';
+
+  @override
+  String get countryIsoCode => 'Country (ISO code)';
+
+  @override
+  String get postcodePin => 'Postcode / PIN';
+
+  @override
+  String get pincodePostalCode => 'Pincode / postal code';
+
+  @override
+  String get billing => 'Billing';
+
+  @override
+  String get billingAddress => 'Billing address';
+
+  @override
+  String get billingAddressSaved => 'Billing address saved';
+
+  @override
+  String get shippingAddressSaved => 'Shipping address saved';
+
+  @override
+  String get saveBilling => 'Save billing';
+
+  @override
+  String get saveShipping => 'Save shipping';
+
+  @override
+  String get deliverToADifferentAddress => 'Deliver to a different address';
+
+  @override
+  String get addressIsRequired => 'Address is required';
+
+  @override
+  String get emailIsRequired => 'Email is required';
+
+  @override
+  String get emailRequired => 'Email required';
+
+  @override
+  String get invalidEmail => 'Invalid email';
+
+  @override
+  String get enterAValidEmail => 'Enter a valid email';
+
+  @override
+  String get firstNameIsRequired => 'First name is required';
+
+  @override
+  String get lastNameIsRequired => 'Last name is required';
+
+  @override
+  String get passwordIsRequired => 'Password is required';
+
+  @override
+  String get passwordMustBeAtLeast6Characters =>
+      'Password must be at least 6 characters';
+
+  @override
+  String get atLeast6Characters => 'At least 6 characters';
+
+  @override
+  String get min6Characters => 'Min 6 characters';
+
+  @override
+  String get min3Characters => 'Min 3 characters';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get passwordsMustMatch => 'Passwords must match';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signOut2 => 'Sign out?';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get alreadyHaveAnAccount => 'Already have an account?';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get showPasswords => 'Show passwords';
+
+  @override
+  String get forgotPassword => 'Forgot password';
+
+  @override
+  String get forgotPassword2 => 'Forgot password?';
+
+  @override
+  String get resetPassword => 'Reset password';
+
+  @override
+  String get sendResetLink => 'Send reset link';
+
+  @override
+  String get ifAnAccountExistsCheckYourEmailForResetInstructions =>
+      'If an account exists, check your email for reset instructions.';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get confirmNewPassword => 'Confirm new password';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get updatePassword => 'Update password';
+
+  @override
+  String get passwordUpdated => 'Password updated';
+
+  @override
+  String get passwordUpdatedSuccessfully => 'Password updated successfully';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get profileUpdated => 'Profile updated';
+
+  @override
+  String get addresses => 'Addresses';
+
+  @override
+  String get downloads => 'Downloads';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String get noDownloadsAvailable => 'No downloads available';
+
+  @override
+  String get couldNotOpenDownload => 'Could not open download.';
+
+  @override
+  String get signInToManageYourAccount => 'Sign in to manage your account';
+
+  @override
+  String get signInToViewOrders => 'Sign in to view orders';
+
+  @override
+  String get signInForFasterCheckoutSavedAddressesAndOrderTracking =>
+      'Sign in for faster checkout, saved addresses, and order tracking.';
+
+  @override
+  String get signInToUseYourSavedAddressesAndSpeedUpCheckout =>
+      'Sign in to use your saved addresses and speed up checkout.';
+
+  @override
+  String get youWillNeedToSignInAgainToAccessYourAccount =>
+      'You will need to sign in again to access your account.';
+
+  @override
+  String get orders => 'Orders';
+
+  @override
+  String get order => 'Order';
+
+  @override
+  String get orderReceived => 'Order received';
+
+  @override
+  String get orderStatus => 'Order status';
+
+  @override
+  String get orderStatus2 => 'Order Status';
+
+  @override
+  String get orderTracking => 'Order Tracking';
+
+  @override
+  String get orderNotesOptional => 'Order notes (optional)';
+
+  @override
+  String get noOrdersYet => 'No orders yet';
+
+  @override
+  String get reorder => 'Reorder';
+
+  @override
+  String get cancelOrder => 'Cancel order?';
+
+  @override
+  String get thisWillRequestCancellationForThisOrder =>
+      'This will request cancellation for this order.';
+
+  @override
+  String get orderCancelled => 'Order Cancelled';
+
+  @override
+  String get thisOrderHasBeenCancelled => 'This order has been cancelled.';
+
+  @override
+  String get orderRefunded => 'Order Refunded';
+
+  @override
+  String get aRefundHasBeenProcessedForThisOrder =>
+      'A refund has been processed for this order.';
+
+  @override
+  String get returnReason => 'Return reason';
+
+  @override
+  String get whyAreYouReturning => 'Why are you returning?';
+
+  @override
+  String get returnRequested => 'Return requested';
+
+  @override
+  String get placed => 'Placed';
+
+  @override
+  String get processing => 'Processing';
+
+  @override
+  String get preparingItems => 'Preparing items';
+
+  @override
+  String get shipped => 'Shipped';
+
+  @override
+  String get onTheWay => 'On the way';
+
+  @override
+  String get delivered => 'Delivered';
+
+  @override
+  String get packageReceived => 'Package received';
+
+  @override
+  String get tracking => 'Tracking';
+
+  @override
+  String get trackPackage => 'Track Package';
+
+  @override
+  String get trackingInformationIsNotAvailableYet =>
+      'Tracking information is not available yet.';
+
+  @override
+  String get invoice => 'Invoice';
+
+  @override
+  String get invoiceNotAvailable => 'Invoice not available.';
+
+  @override
+  String get items => 'Items';
+
+  @override
+  String get item => 'Item';
+
+  @override
+  String get itemsAddedToCart => 'Items added to cart';
+
+  @override
+  String get secureCheckout => 'Secure checkout';
+
+  @override
+  String get placeOrder => 'Place order';
+
+  @override
+  String get reviewDeliveryAndTotal => 'Review delivery and total';
+
+  @override
+  String get reviewDeliveryOptionsAndTheUpdatedTotalBeforePlacingYourOrder =>
+      'Review delivery options and the updated total before placing your order.';
+
+  @override
+  String get selectAPaymentMethodAndAcceptTheStoreTerms =>
+      'Select a payment method and accept the store terms.';
+
+  @override
+  String get iAgreeToTheTermsAndConditions =>
+      'I agree to the terms and conditions';
+
+  @override
+  String get termsAndConditions => 'Terms and conditions';
+
+  @override
+  String get termsAndConditions2 => 'terms and conditions';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get completeThisPaymentOnTheStoreWebsiteCheckout =>
+      'Complete this payment on the store website checkout.';
+
+  @override
+  String get awaitingPaymentConfirmation => 'Awaiting payment confirmation';
+
+  @override
+  String get paymentWasNotCompleted => 'Payment was not completed';
+
+  @override
+  String get recoverPreviousCheckout => 'Recover previous checkout';
+
+  @override
+  String get recoverPreviousOrder => 'Recover previous order';
+
+  @override
+  String get viewYourLatestOrder => 'View your latest order';
+
+  @override
+  String get checkThePreviousAttemptBeforePlacingAnotherOrder =>
+      'Check the previous attempt before placing another order.';
+
+  @override
+  String get orderRecoveryIsPendingCheckYourOrdersBeforeRetrying =>
+      'Order recovery is pending. Check your orders before retrying.';
+
+  @override
+  String get orderRecoveryIsPendingContactTheStoreBeforePlacingAnotherOrder =>
+      'Order recovery is pending. Contact the store before placing another order.';
+
+  @override
+  String get weCouldNotVerifyTheOrderYetCheckYourOrdersBeforeTryingAgain =>
+      'We could not verify the order yet. Check your orders before trying again.';
+
+  @override
+  String get checkDelivery => 'Check delivery';
+
+  @override
+  String get check => 'Check';
+
+  @override
+  String get deliveryIsUnavailableForThisAddress =>
+      'Delivery is unavailable for this address.';
+
+  @override
+  String get thisPincodeMayNotBeServiceable =>
+      'This pincode may not be serviceable.';
+
+  @override
+  String get youQualifyForFreeShipping => 'You qualify for free shipping!';
+
+  @override
+  String get inStock => 'In stock';
+
+  @override
+  String get outOfStock => 'Out of stock';
+
+  @override
+  String get sale => 'Sale';
+
+  @override
+  String get selectAllOptions => 'Select all options';
+
+  @override
+  String get option => 'Option';
+
+  @override
+  String get shareProduct => 'Share product';
+
+  @override
+  String get relatedProducts => 'Related products';
+
+  @override
+  String get reviews => 'Reviews';
+
+  @override
+  String get yourReview => 'Your review';
+
+  @override
+  String get submitReview => 'Submit review';
+
+  @override
+  String get reviewSubmitted => 'Review submitted';
+
+  @override
+  String get noReviewsYet => 'No reviews yet.';
+
+  @override
+  String get couldNotLoadReviews => 'Could not load reviews.';
+
+  @override
+  String get customer => 'Customer';
+
+  @override
+  String get verified => 'Verified';
+
+  @override
+  String get notifyMe => 'Notify me';
+
+  @override
+  String get notifyMeWhenBackInStock => 'Notify me when back in stock';
+
+  @override
+  String get iAgreeToReceiveBackInStockEmails =>
+      'I agree to receive back-in-stock emails';
+
+  @override
+  String get signupRecorded => 'Signup recorded.';
+
+  @override
+  String get bestSellers => 'Best Sellers';
+
+  @override
+  String get newArrivals => 'New Arrivals';
+
+  @override
+  String get noProductsYet => 'No products yet';
+
+  @override
+  String get nothingHereYet => 'Nothing here yet';
+
+  @override
+  String get checkBackSoonForNewItems => 'Check back soon for new items.';
+
+  @override
+  String get noCategories => 'No categories.';
+
+  @override
+  String get sortFilter => 'Sort & filter';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get filter => 'Filter';
+
+  @override
+  String get recommended => 'Recommended';
+
+  @override
+  String get newest => 'Newest';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get popularity => 'Popularity';
+
+  @override
+  String get rating => 'Rating';
+
+  @override
+  String get highestNewestFirst => 'Highest / newest first';
+
+  @override
+  String get lowestOldestFirst => 'Lowest / oldest first';
+
+  @override
+  String get onSaleOnly => 'On sale only';
+
+  @override
+  String get minPrice => 'Min price';
+
+  @override
+  String get maxPrice => 'Max price';
+
+  @override
+  String get searchProductsMin2Chars => 'Search products (min 2 chars)';
+
+  @override
+  String get searchProducts => 'Search products...';
+
+  @override
+  String get trendingSearches => 'Trending Searches';
+
+  @override
+  String get startTypingToSearch => 'Start typing to search';
+
+  @override
+  String get enterAtLeast2Characters => 'Enter at least 2 characters.';
+
+  @override
+  String get noResults => 'No results';
+
+  @override
+  String get tryADifferentSearchTerm => 'Try a different search term.';
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get blog => 'Blog';
+
+  @override
+  String get post => 'Post';
+
+  @override
+  String get noPostsYet => 'No posts yet';
+
+  @override
+  String get aboutAndSupport => 'About and support';
+
+  @override
+  String get contactSupport => 'Contact support';
+
+  @override
+  String get privacyAndAccountDeletion => 'Privacy and account deletion';
+
+  @override
+  String get accountDeletion => 'Account deletion';
+
+  @override
+  String get requestAccountDeletion => 'Request account deletion';
+
+  @override
+  String get requestAccountDeletion2 => 'Request account deletion?';
+
+  @override
+  String get requestDeletion => 'Request deletion';
+
+  @override
+  String get requestReceived => 'Request received.';
+
+  @override
+  String
+  get youCanRequestDeletionFromHereTheStoreProcessesRequestsThroughItsPrivacyToolsDeletingTheAppAloneDoesNotDeleteYourAccount =>
+      'You can request deletion from here. The store processes requests through its privacy tools. Deleting the app alone does not delete your account.';
+
+  @override
+  String get sessionEnded => 'Session ended';
+
+  @override
+  String get sessionExpiredPleaseSignInAgain =>
+      'Session expired. Please sign in again.';
+
+  @override
+  String get cartSessionExpiredPullToRefresh =>
+      'Cart session expired. Pull to refresh.';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong';
+
+  @override
+  String get somethingWentWrong2 => 'Something went wrong.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get youAreOffline => 'You are offline';
+
+  @override
+  String get youAppearToBeOfflineCheckYourConnectionAndTryAgain =>
+      'You appear to be offline. Check your connection and try again.';
+
+  @override
+  String get weCouldNotReachTheStoreTryAgainInAMoment =>
+      'We could not reach the store. Try again in a moment.';
+
+  @override
+  String get unavailable => 'Unavailable';
+
+  @override
+  String get thisFeatureIsUnavailableReturnHome =>
+      'This feature is unavailable. Return home';
+
+  @override
+  String get takingTooLong => 'Taking too long?';
+
+  @override
+  String get updateTheStorefuseBridgePluginOnWordpress =>
+      'Update the StoreFuse Bridge plugin on WordPress.';
+
+  @override
+  String get returnOrder => 'Return';
+
+  @override
+  String get defaultOption => 'Default';
+
+  @override
+  String quantityValue(String value) {
+    return 'Qty: $value';
+  }
+
+  @override
+  String orderNumber(String value) {
+    return 'Order #$value';
+  }
+
+  @override
+  String formattedTotal(String value) {
+    return 'Total: $value';
+  }
+
+  @override
+  String productCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products',
+      one: '1 product',
+      zero: 'No products',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shipmentNumber(String value) {
+    return 'Shipment $value';
+  }
+
+  @override
+  String appVersionValue(String value) {
+    return 'Version $value';
+  }
+
+  @override
+  String welcomeToStore(String value) {
+    return 'Welcome to $value';
+  }
+
+  @override
+  String loadSectionFailed(String value) {
+    return 'Unable to load $value';
+  }
+
+  @override
+  String averageRating(String value) {
+    return 'Average rating: $value';
+  }
+
+  @override
+  String deliveryAvailableTo(String value) {
+    return 'Delivery available to $value';
+  }
+
+  @override
+  String deliveryUnavailableTo(String value) {
+    return 'Delivery may not be available to $value';
+  }
+
+  @override
+  String freeShippingRemaining(String value) {
+    return 'Add $value more for free shipping';
+  }
+
+  @override
+  String carrierValue(String value) {
+    return 'Carrier: $value';
+  }
+
+  @override
+  String originalPrice(String value) {
+    return 'Original price $value';
+  }
+
+  @override
+  String accountValue(String value) {
+    return 'Account: $value';
+  }
+
+  @override
+  String downloadsRemaining(String value) {
+    return 'Remaining: $value';
+  }
 }

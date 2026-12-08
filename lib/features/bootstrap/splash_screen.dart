@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -27,7 +28,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    _slowTimer = Timer(const Duration(seconds: 10), () {
+    _slowTimer = Timer(Duration(seconds: 10), () {
       if (mounted) setState(() => _showSlowMessage = true);
     });
   }
@@ -84,38 +85,37 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                 ),
               ),
               if (tagline != null) ...[
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(tagline, style: Theme.of(context).textTheme.bodyMedium),
               ],
-              const SizedBox(height: 24),
-              const CircularProgressIndicator(),
-              const SizedBox(height: 12),
+              SizedBox(height: 24),
+              CircularProgressIndicator(),
+              SizedBox(height: 12),
               Text(
                 _showSlowMessage
-                    ? 'Taking too long?'
+                    ? context.l10n.takingTooLong
                     : 'Connecting to your store…',
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               if (_showSlowMessage) ...[
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 FilledButton.tonal(
                   onPressed: () =>
                       ref.read(bootstrapProvider.notifier).refresh(),
-                  child: const Text('Retry'),
+                  child: Text(context.l10n.retry),
                 ),
               ],
               if (!env.isProd || kDebugMode) ...[
-                const SizedBox(height: 16),
+                SizedBox(height: 16),
                 Text(
                   env.isProd ? env.apiBaseUrl : env.bridgeBaseUrl,
                   style: Theme.of(context).textTheme.bodySmall,
                   textAlign: TextAlign.center,
                 ),
-                if (kDebugMode &&
-                    env.bridgeBaseUrl.contains('10.0.2.2')) ...[
-                  const SizedBox(height: 8),
+                if (kDebugMode && env.bridgeBaseUrl.contains('10.0.2.2')) ...[
+                  SizedBox(height: 8),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    padding: EdgeInsets.symmetric(horizontal: 24),
                     child: Text(
                       'Local dev URL. Hot restart cannot switch stores - '
                       'stop the app, then Run with '
@@ -146,7 +146,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
             return ErrorView(
               message:
                   'Bridge $version is below minimum ${AppEnv.minSupportedBridgeVersion}. '
-                  'Update the StoreFuse Bridge plugin on WordPress.',
+                  '${context.l10n.updateTheStorefuseBridgePluginOnWordpress}',
               onRetry: () => ref.read(bootstrapProvider.notifier).refresh(),
             );
           }

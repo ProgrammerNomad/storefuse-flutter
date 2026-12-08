@@ -6,6 +6,7 @@ import '../../core/api/envelope.dart';
 import '../../core/api/storefuse_client.dart' show StoreFuseApiClient;
 import '../../core/models/json_helpers.dart';
 import '../../core/providers/providers.dart';
+import '../settings/language_provider.dart';
 
 class BootstrapState {
   const BootstrapState({
@@ -89,6 +90,7 @@ class BootstrapNotifier extends AsyncNotifier<BootstrapState> {
       final headless = features['headless_checkout'] == true;
       final modulesRaw = asJsonMap(statusData['modules']) ?? {};
       final modules = modulesRaw.map((k, v) => MapEntry(k, v == true));
+      await ref.read(languageProvider.notifier).configure(statusData, client);
 
       if (statusData['status'] != 'ok') {
         throw StoreFuseApiException(message: 'Store is unavailable right now.');
@@ -132,6 +134,19 @@ class BootstrapNotifier extends AsyncNotifier<BootstrapState> {
 
   Future<JsonMap?> _loadSettings(StoreFuseApiClient client) async =>
       (await client.getSettings()).data;
+
+  /// Refresh translated configuration without resetting authentication or the cart.
+  Future<void> refreshLocalizedSettings() async {
+    final current = state.valueOrNull;
+    if (current == null) return;
+    final revision = ref.read(languageProvider).revision;
+    final settings = current.modules['settings'] == false
+        ? null
+        : await _loadSettings(client);
+    if (revision == ref.read(languageProvider).revision) {
+      state = AsyncData(current.copyWith(settingsData: settings));
+    }
+  }
 
   Future<JsonMap?> _loadCart(StoreFuseApiClient client) async =>
       (await client.getCart()).data;

@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 
 class OrderTrackingTimeline extends StatelessWidget {
@@ -29,8 +30,8 @@ class OrderTrackingTimeline extends StatelessWidget {
           : theme.colorScheme.onSecondaryContainer;
 
       return Container(
-        margin: const EdgeInsets.symmetric(vertical: 12),
-        padding: const EdgeInsets.all(16),
+        margin: EdgeInsets.symmetric(vertical: 12),
+        padding: EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(12),
@@ -43,23 +44,25 @@ class OrderTrackingTimeline extends StatelessWidget {
               color: fg,
               size: 28,
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isErr ? 'Order Cancelled' : 'Order Refunded',
+                    isErr
+                        ? context.l10n.orderCancelled
+                        : context.l10n.orderRefunded,
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: fg,
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2),
                   Text(
                     isErr
-                        ? 'This order has been cancelled.'
-                        : 'A refund has been processed for this order.',
+                        ? context.l10n.thisOrderHasBeenCancelled
+                        : context.l10n.aRefundHasBeenProcessedForThisOrder,
                     style: theme.textTheme.bodySmall?.copyWith(color: fg),
                   ),
                 ],
@@ -83,23 +86,23 @@ class OrderTrackingTimeline extends StatelessWidget {
 
     final steps = [
       _TimelineStep(
-        title: 'Placed',
-        subtitle: dateCreated ?? 'Order received',
+        title: context.l10n.placed,
+        subtitle: dateCreated ?? context.l10n.orderReceived,
         icon: Icons.receipt_outlined,
       ),
-      const _TimelineStep(
-        title: 'Processing',
-        subtitle: 'Preparing items',
+      _TimelineStep(
+        title: context.l10n.processing,
+        subtitle: context.l10n.preparingItems,
         icon: Icons.inventory_2_outlined,
       ),
       _TimelineStep(
-        title: 'Shipped',
-        subtitle: trackingInfo?['carrier']?.toString() ?? 'On the way',
+        title: context.l10n.shipped,
+        subtitle: trackingInfo?['carrier']?.toString() ?? context.l10n.onTheWay,
         icon: Icons.local_shipping_outlined,
       ),
-      const _TimelineStep(
-        title: 'Delivered',
-        subtitle: 'Package received',
+      _TimelineStep(
+        title: context.l10n.delivered,
+        subtitle: context.l10n.packageReceived,
         icon: Icons.check_circle_outline,
       ),
     ];
@@ -107,10 +110,12 @@ class OrderTrackingTimeline extends StatelessWidget {
     final primary = Theme.of(context).colorScheme.primary;
 
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 12),
-      padding: const EdgeInsets.all(16),
+      margin: EdgeInsets.symmetric(vertical: 12),
+      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+        color: Theme.of(
+          context,
+        ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: Theme.of(context).dividerColor.withValues(alpha: 0.3),
@@ -120,12 +125,12 @@ class OrderTrackingTimeline extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Order Status',
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            context.l10n.orderStatus2,
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -141,7 +146,9 @@ class OrderTrackingTimeline extends StatelessWidget {
                           shape: BoxShape.circle,
                           color: i <= currentStep
                               ? primary
-                              : Theme.of(context).disabledColor.withValues(alpha: 0.2),
+                              : Theme.of(
+                                  context,
+                                ).disabledColor.withValues(alpha: 0.2),
                         ),
                         child: Icon(
                           i < currentStep ? Icons.check : steps[i].icon,
@@ -151,7 +158,7 @@ class OrderTrackingTimeline extends StatelessWidget {
                               : Theme.of(context).disabledColor,
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      SizedBox(height: 6),
                       Text(
                         steps[i].title,
                         textAlign: TextAlign.center,
@@ -172,10 +179,12 @@ class OrderTrackingTimeline extends StatelessWidget {
                   Container(
                     width: 24,
                     height: 2,
-                    margin: const EdgeInsets.only(top: 15),
+                    margin: EdgeInsets.only(top: 15),
                     color: i < currentStep
                         ? primary
-                        : Theme.of(context).disabledColor.withValues(alpha: 0.3),
+                        : Theme.of(
+                            context,
+                          ).disabledColor.withValues(alpha: 0.3),
                   ),
               ],
             ],

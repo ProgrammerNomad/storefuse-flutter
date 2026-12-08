@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -59,9 +60,9 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
         ref.watch(bootstrapProvider).valueOrNull?.headlessCheckout ?? false;
 
     return AppScaffold(
-      title: 'Checkout',
+      title: context.l10n.checkout,
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : _error != null
           ? ErrorView.fromException(_error!, onRetry: _load)
           : headless &&
@@ -82,15 +83,15 @@ class _RedirectCheckout extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
+        padding: EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
+            Text(
               'Complete your purchase securely with the store’s available payment options.',
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             FilledButton(
               onPressed: () async {
                 try {
@@ -124,7 +125,7 @@ class _RedirectCheckout extends ConsumerWidget {
                   SnackBarHelper.showException(context, e);
                 }
               },
-              child: Text(label ?? 'Continue to checkout'),
+              child: Text(label ?? context.l10n.continueToCheckout),
             ),
           ],
         ),
@@ -189,7 +190,8 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
       } catch (_) {}
       final session = ref.read(authSessionProvider).valueOrNull;
       final userData = me ?? session ?? {};
-      final isLogged = userData['logged_in'] == true || ref.read(isLoggedInProvider);
+      final isLogged =
+          userData['logged_in'] == true || ref.read(isLoggedInProvider);
 
       JsonMap? savedAddresses;
       if (isLogged) {
@@ -198,10 +200,12 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
         } catch (_) {}
       }
 
-      final billingSource = asJsonMap(savedAddresses?['billing']) ??
+      final billingSource =
+          asJsonMap(savedAddresses?['billing']) ??
           asJsonMap(userData['billing']) ??
           {};
-      final shippingSource = asJsonMap(savedAddresses?['shipping']) ??
+      final shippingSource =
+          asJsonMap(savedAddresses?['shipping']) ??
           asJsonMap(userData['shipping']) ??
           {};
 
@@ -359,6 +363,7 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
   }
 
   Future<void> _recover() async {
+    final l10n = context.l10n;
     setState(() {
       _busy = true;
       _error = null;
@@ -369,7 +374,7 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
       final key = await client.resolveCheckoutOrderKey(data);
       if (key == null) {
         throw StateError(
-          'Order recovery is pending. Contact the store before placing another order.',
+          l10n.orderRecoveryIsPendingContactTheStoreBeforePlacingAnotherOrder,
         );
       }
       await ref.read(cartProvider.notifier).refresh();
@@ -382,6 +387,7 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
   }
 
   Future<void> _placeOrder() async {
+    final l10n = context.l10n;
     if (_pendingBody != null) {
       await _recover();
       return;
@@ -389,7 +395,7 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
     if (!_formKey.currentState!.validate()) return;
     if ((_needsTerms && !_terms) || _payment == null) {
       setState(
-        () => _error = 'Select a payment method and accept the store terms.',
+        () => _error = context.l10n.selectAPaymentMethodAndAcceptTheStoreTerms,
       );
       return;
     }
@@ -399,8 +405,9 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
             (_packages.isEmpty ||
                 _selectedShipping.length != _packages.length))) {
       setState(
-        () => _error =
-            'Review delivery options and the updated total before placing your order.',
+        () => _error = context
+            .l10n
+            .reviewDeliveryOptionsAndTheUpdatedTotalBeforePlacingYourOrder,
       );
       return;
     }
@@ -414,7 +421,7 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
       final key = await client.resolveCheckoutOrderKey(data);
       if (key == null) {
         throw StateError(
-          'Order recovery is pending. Check your orders before retrying.',
+          l10n.orderRecoveryIsPendingCheckYourOrdersBeforeRetrying,
         );
       }
       await ref.read(cartProvider.notifier).refresh();
@@ -449,7 +456,7 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
     return fields.map((original) {
       final name = original['name']?.toString() ?? '';
       final field = {...original, ...?asJsonMap(locale[name])};
-      if (field['hidden'] == true) return const SizedBox.shrink();
+      if (field['hidden'] == true) return SizedBox.shrink();
       final required = field['required'] == true;
       final options = name == 'country'
           ? countries
@@ -459,7 +466,7 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
       final label = '${field['label'] ?? name}${required ? ' *' : ''}';
       String? validate(String? value) =>
           required && (value == null || value.trim().isEmpty)
-          ? 'Required'
+          ? context.l10n.required
           : null;
       if (options.isNotEmpty) {
         return DropdownButtonFormField<String>(
@@ -505,7 +512,7 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
   @override
   Widget build(BuildContext context) {
     if (!_initialized) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(32),
           child: CircularProgressIndicator(),
@@ -519,25 +526,27 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
       child: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16),
           children: [
-            if (_busy) const LinearProgressIndicator(),
+            if (_busy) LinearProgressIndicator(),
             if (checkoutUi.showGuestPrompt)
-              const GuestLoginPromptBanner(
-                message: 'Sign in to use your saved addresses and speed up checkout.',
+              GuestLoginPromptBanner(
+                message: context
+                    .l10n
+                    .signInToUseYourSavedAddressesAndSpeedUpCheckout,
               ),
             if (_pendingBody != null)
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: EdgeInsets.all(16),
                   child: Column(
                     children: [
-                      const Text(
+                      Text(
                         'An earlier checkout did not finish confirming. Recover that order before making another purchase.',
                       ),
                       FilledButton(
                         onPressed: _recover,
-                        child: const Text('Recover previous order'),
+                        child: Text(context.l10n.recoverPreviousOrder),
                       ),
                     ],
                   ),
@@ -545,20 +554,20 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
               ),
             if (_error != null)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
+                padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   _error!,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               ),
             Text(
-              'Billing address',
+              context.l10n.billingAddress,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             ..._addressFields('billing', _billing),
             if (_needsShipping)
               SwitchListTile(
-                title: const Text('Deliver to a different address'),
+                title: Text(context.l10n.deliverToADifferentAddress),
                 value: _different,
                 onChanged: (value) {
                   _different = value;
@@ -567,15 +576,15 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
               ),
             if (_needsShipping && _different)
               ..._addressFields('shipping', _shipping),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             OutlinedButton(
               onPressed: _calculate,
-              child: const Text('Review delivery and total'),
+              child: Text(context.l10n.reviewDeliveryAndTotal),
             ),
             for (final package in _packages) ...[
-              Text('Shipment ${parseInt(package['index']) + 1}'),
+              Text(context.l10n.shipmentNumber((parseInt(package['index']) + 1).toString())),
               if (asJsonList(package['methods']).isEmpty)
-                const Text('Delivery is unavailable for this address.'),
+                Text(context.l10n.deliveryIsUnavailableForThisAddress),
               for (final method in asJsonList(package['methods']))
                 ListTile(
                   title: Text(method['label']?.toString() ?? ''),
@@ -621,20 +630,22 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
                 ),
                 onTap: () => setState(() => _payment = method['id'].toString()),
               ),
-            for (final method in _unsupportedHeadlessMethods(_allPaymentMethods))
+            for (final method in _unsupportedHeadlessMethods(
+              _allPaymentMethods,
+            ))
               ListTile(
                 enabled: false,
                 title: Text(method['title']?.toString() ?? ''),
-                subtitle: const Text(
-                  'Complete this payment on the store website checkout.',
+                subtitle: Text(
+                  context.l10n.completeThisPaymentOnTheStoreWebsiteCheckout,
                 ),
-                leading: const Icon(Icons.lock_outline),
+                leading: Icon(Icons.lock_outline),
               ),
             if (widget.config['order_notes_enabled'] == true)
               TextFormField(
                 initialValue: _notes,
-                decoration: const InputDecoration(
-                  labelText: 'Order notes (optional)',
+                decoration: InputDecoration(
+                  labelText: context.l10n.orderNotesOptional,
                 ),
                 onChanged: (v) => _notes = v,
               ),
@@ -643,21 +654,23 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
                 value: _terms,
                 onChanged: (v) => setState(() => _terms = v ?? false),
                 title: _termsUrl == null
-                    ? const Text('I agree to the terms and conditions')
+                    ? Text(context.l10n.iAgreeToTheTermsAndConditions)
                     : Wrap(
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          const Text('I agree to the '),
+                          Text('I agree to the '),
                           InkWell(
                             onTap: () => launchUrl(
                               Uri.parse(_termsUrl!),
                               mode: LaunchMode.externalApplication,
                             ),
                             child: Text(
-                              'terms and conditions',
+                              context.l10n.termsAndConditions2,
                               style: Theme.of(context).textTheme.bodyMedium
                                   ?.copyWith(
-                                    color: Theme.of(context).colorScheme.primary,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
                                     decoration: TextDecoration.underline,
                                   ),
                             ),
@@ -667,8 +680,8 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
               ),
             for (final entry in {
               if (_termsUrl == null)
-                'Terms and conditions': widget.config['terms_url'],
-              'Privacy policy': widget.config['privacy_url'],
+                context.l10n.termsAndConditions: widget.config['terms_url'],
+              context.l10n.privacyPolicy: widget.config['privacy_url'],
             }.entries)
               if (entry.value is String &&
                   entry.value.toString().startsWith('http'))
@@ -680,7 +693,7 @@ class _HeadlessCheckoutFormState extends ConsumerState<_HeadlessCheckoutForm> {
                   child: Text(entry.key),
                 ),
             LoadingButton(
-              label: 'Place order',
+              label: context.l10n.placeOrder,
               loading: _busy,
               onPressed: _placeOrder,
             ),

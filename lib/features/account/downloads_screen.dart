@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -44,7 +45,7 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
       if (mounted) {
         if (!context.mounted) return;
-        SnackBarHelper.showMessage(context, 'Could not open download.');
+        SnackBarHelper.showMessage(context, context.l10n.couldNotOpenDownload);
       }
     }
   }
@@ -52,19 +53,19 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'Downloads',
+      title: context.l10n.downloads,
       body: FutureBuilder<List<JsonMap>>(
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
             return Center(child: Text(snapshot.error.toString()));
           }
           final items = snapshot.data!;
           if (items.isEmpty) {
-            return const EmptyStateView(title: 'No downloads available');
+            return EmptyStateView(title: context.l10n.noDownloadsAvailable);
           }
           return ListView.builder(
             itemCount: items.length,
@@ -72,19 +73,19 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
               final d = items[index];
               final remaining = d['downloads_remaining'];
               return ListTile(
-                leading: const Icon(Icons.download_outlined),
+                leading: Icon(Icons.download_outlined),
                 title: Text(
                   d['name']?.toString() ??
                       d['product_name']?.toString() ??
-                      'Download',
+                      context.l10n.download,
                 ),
                 subtitle: Text(
                   [
                     if (d['file'] != null) d['file'].toString(),
-                    if (remaining != null) 'Remaining: $remaining',
+                    if (remaining != null) context.l10n.downloadsRemaining(remaining.toString()),
                   ].join(' · '),
                 ),
-                trailing: const Icon(Icons.open_in_new),
+                trailing: Icon(Icons.open_in_new),
                 onTap: () => _openDownload(d),
               );
             },

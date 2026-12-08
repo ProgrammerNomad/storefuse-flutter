@@ -1,1 +1,377 @@
-{"@@locale":"en","home":"Home","shop":"Shop","search":"Search","cart":"Cart","account":"Account","offlineMessage":"You are offline. Check your connection before continuing.","checkout":"Checkout","retry":"Retry"}
+{
+  "@@locale": "en",
+  "home": "Home",
+  "shop": "Shop",
+  "search": "Search",
+  "cart": "Cart",
+  "account": "Account",
+  "offlineMessage": "You are offline. Check your connection before continuing.",
+  "checkout": "Checkout",
+  "retry": "Retry",
+  "settings": "Settings",
+  "language": "Language",
+  "languageDescription": "Choose your store language. Your cart and sign-in are kept.",
+  "languageChangeFailed": "Could not change the language. Check your connection and try again.",
+  "appVersion": "App version",
+  "connectedStore": "Connected store",
+  "appearance": "Appearance",
+  "storeDarkTheme": "Dark theme is set by this store.",
+  "storeLightTheme": "Light theme is set by this store.",
+  "darkMode": "Dark mode",
+  "darkModeDescription": "Use dark theme on this device.",
+  "products": "Products",
+  "product": "Product",
+  "categories": "Categories",
+  "category": "Category",
+  "addToCart": "Add to cart",
+  "addedToCart": "Added to cart",
+  "addedToWishlist": "Added to wishlist",
+  "removedFromWishlist": "Removed from wishlist",
+  "wishlist": "Wishlist",
+  "wishlistIsEmpty": "Wishlist is empty",
+  "yourCartIsEmpty": "Your cart is empty",
+  "shopProducts": "Shop products",
+  "continueShopping": "Continue shopping",
+  "continueToCheckout": "Continue to checkout",
+  "subtotal": "Subtotal",
+  "total": "Total",
+  "totals": "Totals",
+  "tax": "Tax",
+  "shipping": "Shipping",
+  "discount": "Discount",
+  "couponCode": "Coupon code",
+  "apply": "Apply",
+  "cancel": "Cancel",
+  "close": "Close",
+  "save": "Save",
+  "submit": "Submit",
+  "confirm": "Confirm",
+  "accept": "Accept",
+  "ok": "OK",
+  "required": "Required",
+  "email": "Email",
+  "password": "Password",
+  "firstName": "First name",
+  "firstName2": "First name *",
+  "lastName": "Last name",
+  "lastName2": "Last name *",
+  "phone": "Phone",
+  "address": "Address *",
+  "city": "City",
+  "state": "State",
+  "country": "Country",
+  "countryIsoCode": "Country (ISO code)",
+  "postcodePin": "Postcode / PIN",
+  "pincodePostalCode": "Pincode / postal code",
+  "billing": "Billing",
+  "billingAddress": "Billing address",
+  "billingAddressSaved": "Billing address saved",
+  "shippingAddressSaved": "Shipping address saved",
+  "saveBilling": "Save billing",
+  "saveShipping": "Save shipping",
+  "deliverToADifferentAddress": "Deliver to a different address",
+  "addressIsRequired": "Address is required",
+  "emailIsRequired": "Email is required",
+  "emailRequired": "Email required",
+  "invalidEmail": "Invalid email",
+  "enterAValidEmail": "Enter a valid email",
+  "firstNameIsRequired": "First name is required",
+  "lastNameIsRequired": "Last name is required",
+  "passwordIsRequired": "Password is required",
+  "passwordMustBeAtLeast6Characters": "Password must be at least 6 characters",
+  "atLeast6Characters": "At least 6 characters",
+  "min6Characters": "Min 6 characters",
+  "min3Characters": "Min 3 characters",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "passwordsMustMatch": "Passwords must match",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "signOut2": "Sign out?",
+  "createAccount": "Create account",
+  "register": "Register",
+  "alreadyHaveAnAccount": "Already have an account?",
+  "confirmPassword": "Confirm password",
+  "showPasswords": "Show passwords",
+  "forgotPassword": "Forgot password",
+  "forgotPassword2": "Forgot password?",
+  "resetPassword": "Reset password",
+  "sendResetLink": "Send reset link",
+  "ifAnAccountExistsCheckYourEmailForResetInstructions": "If an account exists, check your email for reset instructions.",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "confirmNewPassword": "Confirm new password",
+  "changePassword": "Change password",
+  "updatePassword": "Update password",
+  "passwordUpdated": "Password updated",
+  "passwordUpdatedSuccessfully": "Password updated successfully",
+  "editProfile": "Edit profile",
+  "profileUpdated": "Profile updated",
+  "addresses": "Addresses",
+  "downloads": "Downloads",
+  "download": "Download",
+  "noDownloadsAvailable": "No downloads available",
+  "couldNotOpenDownload": "Could not open download.",
+  "signInToManageYourAccount": "Sign in to manage your account",
+  "signInToViewOrders": "Sign in to view orders",
+  "signInForFasterCheckoutSavedAddressesAndOrderTracking": "Sign in for faster checkout, saved addresses, and order tracking.",
+  "signInToUseYourSavedAddressesAndSpeedUpCheckout": "Sign in to use your saved addresses and speed up checkout.",
+  "youWillNeedToSignInAgainToAccessYourAccount": "You will need to sign in again to access your account.",
+  "orders": "Orders",
+  "order": "Order",
+  "orderReceived": "Order received",
+  "orderStatus": "Order status",
+  "orderStatus2": "Order Status",
+  "orderTracking": "Order Tracking",
+  "orderNotesOptional": "Order notes (optional)",
+  "noOrdersYet": "No orders yet",
+  "reorder": "Reorder",
+  "cancelOrder": "Cancel order?",
+  "thisWillRequestCancellationForThisOrder": "This will request cancellation for this order.",
+  "orderCancelled": "Order Cancelled",
+  "thisOrderHasBeenCancelled": "This order has been cancelled.",
+  "orderRefunded": "Order Refunded",
+  "aRefundHasBeenProcessedForThisOrder": "A refund has been processed for this order.",
+  "returnReason": "Return reason",
+  "whyAreYouReturning": "Why are you returning?",
+  "returnRequested": "Return requested",
+  "placed": "Placed",
+  "processing": "Processing",
+  "preparingItems": "Preparing items",
+  "shipped": "Shipped",
+  "onTheWay": "On the way",
+  "delivered": "Delivered",
+  "packageReceived": "Package received",
+  "tracking": "Tracking",
+  "trackPackage": "Track Package",
+  "trackingInformationIsNotAvailableYet": "Tracking information is not available yet.",
+  "invoice": "Invoice",
+  "invoiceNotAvailable": "Invoice not available.",
+  "items": "Items",
+  "item": "Item",
+  "itemsAddedToCart": "Items added to cart",
+  "secureCheckout": "Secure checkout",
+  "placeOrder": "Place order",
+  "reviewDeliveryAndTotal": "Review delivery and total",
+  "reviewDeliveryOptionsAndTheUpdatedTotalBeforePlacingYourOrder": "Review delivery options and the updated total before placing your order.",
+  "selectAPaymentMethodAndAcceptTheStoreTerms": "Select a payment method and accept the store terms.",
+  "iAgreeToTheTermsAndConditions": "I agree to the terms and conditions",
+  "termsAndConditions": "Terms and conditions",
+  "termsAndConditions2": "terms and conditions",
+  "privacyPolicy": "Privacy policy",
+  "completeThisPaymentOnTheStoreWebsiteCheckout": "Complete this payment on the store website checkout.",
+  "awaitingPaymentConfirmation": "Awaiting payment confirmation",
+  "paymentWasNotCompleted": "Payment was not completed",
+  "recoverPreviousCheckout": "Recover previous checkout",
+  "recoverPreviousOrder": "Recover previous order",
+  "viewYourLatestOrder": "View your latest order",
+  "checkThePreviousAttemptBeforePlacingAnotherOrder": "Check the previous attempt before placing another order.",
+  "orderRecoveryIsPendingCheckYourOrdersBeforeRetrying": "Order recovery is pending. Check your orders before retrying.",
+  "orderRecoveryIsPendingContactTheStoreBeforePlacingAnotherOrder": "Order recovery is pending. Contact the store before placing another order.",
+  "weCouldNotVerifyTheOrderYetCheckYourOrdersBeforeTryingAgain": "We could not verify the order yet. Check your orders before trying again.",
+  "checkDelivery": "Check delivery",
+  "check": "Check",
+  "deliveryIsUnavailableForThisAddress": "Delivery is unavailable for this address.",
+  "thisPincodeMayNotBeServiceable": "This pincode may not be serviceable.",
+  "youQualifyForFreeShipping": "You qualify for free shipping!",
+  "inStock": "In stock",
+  "outOfStock": "Out of stock",
+  "sale": "Sale",
+  "selectAllOptions": "Select all options",
+  "option": "Option",
+  "shareProduct": "Share product",
+  "relatedProducts": "Related products",
+  "reviews": "Reviews",
+  "yourReview": "Your review",
+  "submitReview": "Submit review",
+  "reviewSubmitted": "Review submitted",
+  "noReviewsYet": "No reviews yet.",
+  "couldNotLoadReviews": "Could not load reviews.",
+  "customer": "Customer",
+  "verified": "Verified",
+  "notifyMe": "Notify me",
+  "notifyMeWhenBackInStock": "Notify me when back in stock",
+  "iAgreeToReceiveBackInStockEmails": "I agree to receive back-in-stock emails",
+  "signupRecorded": "Signup recorded.",
+  "bestSellers": "Best Sellers",
+  "newArrivals": "New Arrivals",
+  "noProductsYet": "No products yet",
+  "nothingHereYet": "Nothing here yet",
+  "checkBackSoonForNewItems": "Check back soon for new items.",
+  "noCategories": "No categories.",
+  "sortFilter": "Sort & filter",
+  "sortBy": "Sort by",
+  "filter": "Filter",
+  "recommended": "Recommended",
+  "newest": "Newest",
+  "price": "Price",
+  "popularity": "Popularity",
+  "rating": "Rating",
+  "highestNewestFirst": "Highest / newest first",
+  "lowestOldestFirst": "Lowest / oldest first",
+  "onSaleOnly": "On sale only",
+  "minPrice": "Min price",
+  "maxPrice": "Max price",
+  "searchProductsMin2Chars": "Search products (min 2 chars)",
+  "searchProducts": "Search products...",
+  "trendingSearches": "Trending Searches",
+  "startTypingToSearch": "Start typing to search",
+  "enterAtLeast2Characters": "Enter at least 2 characters.",
+  "noResults": "No results",
+  "tryADifferentSearchTerm": "Try a different search term.",
+  "loadMore": "Load more",
+  "blog": "Blog",
+  "post": "Post",
+  "noPostsYet": "No posts yet",
+  "aboutAndSupport": "About and support",
+  "contactSupport": "Contact support",
+  "privacyAndAccountDeletion": "Privacy and account deletion",
+  "accountDeletion": "Account deletion",
+  "requestAccountDeletion": "Request account deletion",
+  "requestAccountDeletion2": "Request account deletion?",
+  "requestDeletion": "Request deletion",
+  "requestReceived": "Request received.",
+  "youCanRequestDeletionFromHereTheStoreProcessesRequestsThroughItsPrivacyToolsDeletingTheAppAloneDoesNotDeleteYourAccount": "You can request deletion from here. The store processes requests through its privacy tools. Deleting the app alone does not delete your account.",
+  "sessionEnded": "Session ended",
+  "sessionExpiredPleaseSignInAgain": "Session expired. Please sign in again.",
+  "cartSessionExpiredPullToRefresh": "Cart session expired. Pull to refresh.",
+  "somethingWentWrong": "Something went wrong",
+  "somethingWentWrong2": "Something went wrong.",
+  "tryAgain": "Try again",
+  "youAreOffline": "You are offline",
+  "youAppearToBeOfflineCheckYourConnectionAndTryAgain": "You appear to be offline. Check your connection and try again.",
+  "weCouldNotReachTheStoreTryAgainInAMoment": "We could not reach the store. Try again in a moment.",
+  "unavailable": "Unavailable",
+  "thisFeatureIsUnavailableReturnHome": "This feature is unavailable. Return home",
+  "takingTooLong": "Taking too long?",
+  "updateTheStorefuseBridgePluginOnWordpress": "Update the StoreFuse Bridge plugin on WordPress.",
+  "returnOrder": "Return",
+  "defaultOption": "Default",
+  "quantityValue": "Qty: {value}",
+  "@quantityValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "orderNumber": "Order #{value}",
+  "@orderNumber": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "formattedTotal": "Total: {value}",
+  "@formattedTotal": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "productCount": "{count, plural, =0{No products} =1{1 product} other{{count} products}}",
+  "@productCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shipmentNumber": "Shipment {value}",
+  "@shipmentNumber": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "appVersionValue": "Version {value}",
+  "@appVersionValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeToStore": "Welcome to {value}",
+  "@welcomeToStore": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "loadSectionFailed": "Unable to load {value}",
+  "@loadSectionFailed": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "averageRating": "Average rating: {value}",
+  "@averageRating": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryAvailableTo": "Delivery available to {value}",
+  "@deliveryAvailableTo": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryUnavailableTo": "Delivery may not be available to {value}",
+  "@deliveryUnavailableTo": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "freeShippingRemaining": "Add {value} more for free shipping",
+  "@freeShippingRemaining": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "carrierValue": "Carrier: {value}",
+  "@carrierValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "originalPrice": "Original price {value}",
+  "@originalPrice": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "accountValue": "Account: {value}",
+  "@accountValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsRemaining": "Remaining: {value}",
+  "@downloadsRemaining": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
+}

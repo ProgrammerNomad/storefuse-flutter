@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -62,7 +63,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Profile updated')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.profileUpdated)));
         Navigator.pop(context);
       }
     } on StoreFuseApiException catch (e) {
@@ -75,37 +76,47 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'Edit profile',
+      title: context.l10n.editProfile,
       body: !_loaded
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : Form(
               key: _formKey,
               child: ListView(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(16),
                 children: [
                   TextFormField(
                     controller: _firstName,
-                    decoration: const InputDecoration(labelText: 'First name'),
-                    validator: (v) =>
-                        v == null || v.trim().isEmpty ? 'Required' : null,
+                    decoration: InputDecoration(
+                      labelText: context.l10n.firstName,
+                    ),
+                    validator: (v) => v == null || v.trim().isEmpty
+                        ? context.l10n.required
+                        : null,
                   ),
                   TextFormField(
                     controller: _lastName,
-                    decoration: const InputDecoration(labelText: 'Last name'),
+                    decoration: InputDecoration(
+                      labelText: context.l10n.lastName,
+                    ),
                   ),
                   TextFormField(
                     controller: _email,
-                    decoration: const InputDecoration(labelText: 'Email'),
+                    decoration: InputDecoration(labelText: context.l10n.email),
                     keyboardType: TextInputType.emailAddress,
+                    textDirection: TextDirection.ltr,
                     validator: (v) {
-                      if (v == null || v.trim().isEmpty) return 'Required';
-                      if (!v.contains('@')) return 'Enter a valid email';
+                      if (v == null || v.trim().isEmpty) {
+                        return context.l10n.required;
+                      }
+                      if (!v.contains('@')) {
+                        return context.l10n.enterAValidEmail;
+                      }
                       return null;
                     },
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   LoadingButton(
-                    label: 'Save',
+                    label: context.l10n.save,
                     loading: _loading,
                     onPressed: _save,
                   ),

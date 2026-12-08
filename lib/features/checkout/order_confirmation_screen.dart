@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,12 +32,12 @@ class _OrderConfirmationScreenState
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'Order status',
+      title: context.l10n.orderStatus,
       body: FutureBuilder<Map<String, dynamic>>(
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
             return ErrorView(
@@ -56,7 +57,7 @@ class _OrderConfirmationScreenState
           }.contains(order.status);
           final failed = {'failed', 'cancelled'}.contains(order.status);
           return Padding(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -67,24 +68,24 @@ class _OrderConfirmationScreenState
                 ),
                 Text(
                   confirmed
-                      ? 'Order received'
+                      ? context.l10n.orderReceived
                       : failed
-                      ? 'Payment was not completed'
-                      : 'Awaiting payment confirmation',
+                      ? context.l10n.paymentWasNotCompleted
+                      : context.l10n.awaitingPaymentConfirmation,
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
-                Text('Order #${order.number}'),
+                Text(context.l10n.orderNumber(order.number.toString())),
                 OrderStatusBadge(status: order.status ?? ''),
                 if (order.totalFormatted != null)
-                  Text('Total: ${order.totalFormatted}'),
-                const SizedBox(height: 16),
+                  Text(context.l10n.formattedTotal(order.totalFormatted ?? "")),
+                SizedBox(height: 16),
                 Expanded(
                   child: ListView(
                     children: order.lineItems
                         .map(
                           (line) => ListTile(
                             title: Text(line.name),
-                            subtitle: Text('Qty ${line.quantity}'),
+                            subtitle: Text(context.l10n.quantityValue(line.quantity.toString())),
                             trailing: Text(line.totalFormatted ?? ''),
                           ),
                         )
@@ -95,7 +96,7 @@ class _OrderConfirmationScreenState
                   width: double.infinity,
                   child: FilledButton(
                     onPressed: () => context.go('/home'),
-                    child: const Text('Continue shopping'),
+                    child: Text(context.l10n.continueShopping),
                   ),
                 ),
               ],

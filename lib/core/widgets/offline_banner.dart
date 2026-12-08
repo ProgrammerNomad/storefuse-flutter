@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -24,15 +25,12 @@ class OfflineBanner extends ConsumerWidget {
               child: SafeArea(
                 bottom: false,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   child: Row(
                     children: [
-                      const Icon(Icons.wifi_off, size: 18),
-                      const SizedBox(width: 8),
-                      const Expanded(child: Text('You are offline')),
+                      Icon(Icons.wifi_off, size: 18),
+                      SizedBox(width: 8),
+                      Expanded(child: Text(context.l10n.youAreOffline)),
                     ],
                   ),
                 ),

@@ -129,6 +129,46 @@ class StoreFuseApiClient {
   final CookieJar? _cookieJar;
   CancelToken _sessionRequests = CancelToken();
   Future<void>? _refreshSession;
+  String? _contentLanguage;
+  Set<String> _localizedRoutes = {};
+  int _languageGeneration = 0;
+
+  String? get contentLanguage => _contentLanguage;
+
+  void setContentLanguage(String? code, Set<String> routes) {
+    if (_contentLanguage == code && setEquals(_localizedRoutes, routes)) return;
+    _contentLanguage = code;
+    _localizedRoutes = Set.of(routes);
+    _languageGeneration++;
+    cache.clear();
+  }
+
+  bool _isLocalizedPath(String path) {
+    final parts = path.split('/').where((part) => part.isNotEmpty).toList();
+    const supported = {
+      'products',
+      'categories',
+      'search',
+      'attributes',
+      'tags',
+      'settings',
+      'homepage',
+      'navigation',
+    };
+    return parts.isNotEmpty &&
+        supported.contains(parts.first) &&
+        _localizedRoutes.contains(parts.first);
+  }
+
+  static String encodeSlug(String slug) {
+    try {
+      return Uri.encodeComponent(Uri.decodeComponent(slug));
+    } on FormatException {
+      return Uri.encodeComponent(slug);
+    } on ArgumentError {
+      return Uri.encodeComponent(slug);
+    }
+  }
 
   static Future<StoreFuseApiClient> create(AppEnv env) async {
     final jar = PersistCookieJar(
@@ -208,21 +248,33 @@ class StoreFuseApiClient {
     bool useCache = false,
     Duration cacheTtl = const Duration(minutes: 2),
   }) async {
-    final cacheKey = useCache ? '$path?$query' : null;
+    final localized = _isLocalizedPath(path);
+    final generation = _languageGeneration;
+    final params = <String, dynamic>{
+      ...?query,
+      if (localized && _contentLanguage != null) 'lang': _contentLanguage,
+    };
+    final sortedKeys = params.keys.toList()..sort();
+    final cacheKey = useCache
+        ? '${env.apiBaseUrl}$path?${jsonEncode({for (final key in sortedKeys) key: params[key]})}'
+        : null;
     if (cacheKey != null) {
       final hit = cache.get<JsonMap>(cacheKey);
       if (hit != null) return hit;
     }
     try {
-      final response = await _dio.get<dynamic>(
-        path,
-        queryParameters: query,
-      );
+      final response = await _dio.get<dynamic>(path, queryParameters: params);
       final raw = response.data;
       if (raw == null) {
         throw StoreFuseApiException(message: 'Empty response.');
       }
       final body = _asJsonMap(raw);
+      if (localized && generation != _languageGeneration) {
+        throw StoreFuseApiException(
+          message: 'The store language changed. Please retry.',
+          code: 'language_changed',
+        );
+      }
       if (body.containsKey('error')) {
         throw EnvelopeParser.parseError(body);
       }
@@ -389,9 +441,7 @@ class StoreFuseApiClient {
     }
     if (e.response?.statusCode == null) {
       final detail = e.error?.toString() ?? e.message ?? 'unknown';
-      return StoreFuseApiException(
-        message: 'Request failed ($detail).',
-      );
+      return StoreFuseApiException(message: 'Request failed ($detail).');
     }
     return EnvelopeParser.parseHttpBody(data, e.response?.statusCode);
   }
@@ -450,7 +500,10 @@ class StoreFuseApiClient {
   }
 
   Future<EnvelopeResult<JsonMap>> getProduct(String slug) async {
-    final json = await _getEnvelope('/products/$slug', useCache: false);
+    final json = await _getEnvelope(
+      '/products/${encodeSlug(slug)}',
+      useCache: false,
+    );
     return EnvelopeParser.parseSuccess(json, (d) => d);
   }
 
@@ -460,7 +513,10 @@ class StoreFuseApiClient {
   }
 
   Future<EnvelopeResult<JsonMap>> getCategory(String slug) async {
-    final json = await _getEnvelope('/categories/$slug', useCache: false);
+    final json = await _getEnvelope(
+      '/categories/${encodeSlug(slug)}',
+      useCache: false,
+    );
     return EnvelopeParser.parseSuccess(json, (d) => d);
   }
 

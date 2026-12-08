@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -62,35 +63,35 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Register')),
+      appBar: AppBar(title: Text(context.l10n.register)),
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16),
           children: [
             if (_error != null) ErrorView.fromException(_error!),
             TextFormField(
               controller: _firstName,
-              decoration: const InputDecoration(labelText: 'First name'),
+              decoration: InputDecoration(labelText: context.l10n.firstName),
             ),
             TextFormField(
               controller: _lastName,
-              decoration: const InputDecoration(labelText: 'Last name'),
+              decoration: InputDecoration(labelText: context.l10n.lastName),
             ),
             TextFormField(
               controller: _email,
-              decoration: const InputDecoration(labelText: 'Email'),
+              decoration: InputDecoration(labelText: context.l10n.email),
               validator: (v) {
                 final t = v?.trim() ?? '';
-                if (t.isEmpty) return 'Email required';
-                if (!t.contains('@')) return 'Invalid email';
+                if (t.isEmpty) return context.l10n.emailRequired;
+                if (!t.contains('@')) return context.l10n.invalidEmail;
                 return null;
               },
             ),
             TextFormField(
               controller: _password,
               decoration: InputDecoration(
-                labelText: 'Password',
+                labelText: context.l10n.password,
                 suffixIcon: IconButton(
                   icon: Icon(
                     _obscure ? Icons.visibility : Icons.visibility_off,
@@ -99,20 +100,23 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ),
               ),
               obscureText: _obscure,
-              validator: (v) =>
-                  (v == null || v.length < 6) ? 'Min 6 characters' : null,
+              validator: (v) => (v == null || v.length < 6)
+                  ? context.l10n.min6Characters
+                  : null,
             ),
             TextFormField(
               controller: _confirm,
-              decoration: const InputDecoration(labelText: 'Confirm password'),
+              decoration: InputDecoration(
+                labelText: context.l10n.confirmPassword,
+              ),
               obscureText: _obscure,
               validator: (v) =>
-                  v != _password.text ? 'Passwords must match' : null,
+                  v != _password.text ? context.l10n.passwordsMustMatch : null,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             FilledButton(
               onPressed: _loading ? null : _submit,
-              child: const Text('Create account'),
+              child: Text(context.l10n.createAccount),
             ),
           ],
         ),

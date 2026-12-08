@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -40,54 +41,58 @@ class _ProductListScreenState extends ConsumerState<ProductListScreen> {
             builder: (context, setModalState) {
               return SafeArea(
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: EdgeInsets.all(16),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        'Sort & filter',
+                        context.l10n.sortFilter,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
                       DropdownButtonFormField<String?>(
                         initialValue: orderby,
-                        decoration: const InputDecoration(labelText: 'Sort by'),
-                        items: const [
+                        decoration: InputDecoration(
+                          labelText: context.l10n.sortBy,
+                        ),
+                        items: [
                           DropdownMenuItem(
                             value: null,
-                            child: Text('Recommended'),
+                            child: Text(context.l10n.recommended),
                           ),
                           DropdownMenuItem(
                             value: 'date',
-                            child: Text('Newest'),
+                            child: Text(context.l10n.newest),
                           ),
                           DropdownMenuItem(
                             value: 'price',
-                            child: Text('Price'),
+                            child: Text(context.l10n.price),
                           ),
                           DropdownMenuItem(
                             value: 'popularity',
-                            child: Text('Popularity'),
+                            child: Text(context.l10n.popularity),
                           ),
                           DropdownMenuItem(
                             value: 'rating',
-                            child: Text('Rating'),
+                            child: Text(context.l10n.rating),
                           ),
                         ],
                         onChanged: (v) => setModalState(() => orderby = v),
                       ),
                       DropdownButtonFormField<String>(
                         initialValue: order,
-                        decoration: const InputDecoration(labelText: 'Order'),
-                        items: const [
+                        decoration: InputDecoration(
+                          labelText: context.l10n.order,
+                        ),
+                        items: [
                           DropdownMenuItem(
                             value: 'desc',
-                            child: Text('Highest / newest first'),
+                            child: Text(context.l10n.highestNewestFirst),
                           ),
                           DropdownMenuItem(
                             value: 'asc',
-                            child: Text('Lowest / oldest first'),
+                            child: Text(context.l10n.lowestOldestFirst),
                           ),
                         ],
                         onChanged: (v) =>
@@ -96,7 +101,7 @@ class _ProductListScreenState extends ConsumerState<ProductListScreen> {
                       SwitchListTile(
                         value: onSale,
                         onChanged: (v) => setModalState(() => onSale = v),
-                        title: const Text('On sale only'),
+                        title: Text(context.l10n.onSaleOnly),
                         contentPadding: EdgeInsets.zero,
                       ),
                       Row(
@@ -104,28 +109,28 @@ class _ProductListScreenState extends ConsumerState<ProductListScreen> {
                           Expanded(
                             child: TextField(
                               controller: minCtrl,
-                              decoration: const InputDecoration(
-                                labelText: 'Min price',
+                              decoration: InputDecoration(
+                                labelText: context.l10n.minPrice,
                               ),
                               keyboardType: TextInputType.number,
                             ),
                           ),
-                          const SizedBox(width: 12),
+                          SizedBox(width: 12),
                           Expanded(
                             child: TextField(
                               controller: maxCtrl,
-                              decoration: const InputDecoration(
-                                labelText: 'Max price',
+                              decoration: InputDecoration(
+                                labelText: context.l10n.maxPrice,
                               ),
                               keyboardType: TextInputType.number,
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
                       FilledButton(
                         onPressed: () => Navigator.pop(ctx, true),
-                        child: const Text('Apply'),
+                        child: Text(context.l10n.apply),
                       ),
                     ],
                   ),
@@ -159,44 +164,46 @@ class _ProductListScreenState extends ConsumerState<ProductListScreen> {
     final catalog = ui.catalogForScreen('shop');
     final title =
         ui.screenTitle('shop') ??
-        (widget.categorySlug == null ? 'Products' : 'Category');
+        (widget.categorySlug == null
+            ? context.l10n.products
+            : context.l10n.category);
 
     return AppScaffold(
       title: title,
       actions: [
         IconButton(
-          icon: const Icon(Icons.tune),
+          icon: Icon(Icons.tune),
           onPressed: _openFilters,
-          tooltip: 'Filter',
+          tooltip: context.l10n.filter,
         ),
       ],
       body: PaginatedProductCatalog(
-          key: _listKey,
-          physics: const AlwaysScrollableScrollPhysics(),
-          catalogConfig: catalog,
-          cardConfig: ui.productCard,
-          emptyTitle: 'No products yet',
-          emptyMessage: 'Check back soon for new items.',
-          refreshKey: Object.hash(
-            _orderby,
-            _order,
-            _onSaleOnly,
-            _minPrice,
-            _maxPrice,
-            widget.categorySlug,
-          ),
-          loadPage: (page) => ref
-              .read(catalogRepositoryProvider)
-              .productsPage(
-                page: page,
-                category: widget.categorySlug,
-                orderby: _orderby,
-                order: _order,
-                minPrice: _minPrice,
-                maxPrice: _maxPrice,
-                onSale: _onSaleOnly ? true : null,
-              ),
+        key: _listKey,
+        physics: AlwaysScrollableScrollPhysics(),
+        catalogConfig: catalog,
+        cardConfig: ui.productCard,
+        emptyTitle: context.l10n.noProductsYet,
+        emptyMessage: context.l10n.checkBackSoonForNewItems,
+        refreshKey: Object.hash(
+          _orderby,
+          _order,
+          _onSaleOnly,
+          _minPrice,
+          _maxPrice,
+          widget.categorySlug,
         ),
+        loadPage: (page) => ref
+            .read(catalogRepositoryProvider)
+            .productsPage(
+              page: page,
+              category: widget.categorySlug,
+              orderby: _orderby,
+              order: _order,
+              minPrice: _minPrice,
+              maxPrice: _maxPrice,
+              onSale: _onSaleOnly ? true : null,
+            ),
+      ),
     );
   }
 }

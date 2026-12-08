@@ -8,6 +8,7 @@ import 'features/bootstrap/bootstrap_provider.dart';
 import 'features/bootstrap/app_ui_config.dart';
 import 'features/bootstrap/store_branding.dart';
 import 'features/settings/settings_provider.dart';
+import 'features/settings/language_provider.dart';
 import 'routing/app_router.dart';
 
 class StoreFuseApp extends ConsumerStatefulWidget {
@@ -69,6 +70,7 @@ class _StoreFuseAppState extends ConsumerState<StoreFuseApp> {
       title: storeName,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      locale: ref.watch(languageProvider).interfaceLocale,
       theme: theme,
       darkTheme: darkTheme,
       themeMode: effectiveThemeMode,

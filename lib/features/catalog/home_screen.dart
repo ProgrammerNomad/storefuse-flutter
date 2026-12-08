@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,7 +30,7 @@ class HomeScreen extends ConsumerWidget {
       title: name,
 
       body: homepageAsync.when(
-        loading: () => const ProductRowSkeleton(),
+        loading: () => ProductRowSkeleton(),
         error: (e, _) => ErrorView(
           message: e.toString(),
           onRetry: () => ref.invalidate(homepageProvider),
@@ -107,7 +108,7 @@ class _HomepageBody extends ConsumerWidget {
     final children = <Widget>[];
     for (final id in sectionOrder) {
       if (hidden.contains(id)) continue;
-      children.addAll(sections[id] ?? const []);
+      children.addAll(sections[id] ?? []);
     }
     final hasVisibleProductSection = sectionOrder.any(
       (id) =>
@@ -116,7 +117,7 @@ class _HomepageBody extends ConsumerWidget {
     );
 
     return ListView(
-      physics: const AlwaysScrollableScrollPhysics(),
+      physics: AlwaysScrollableScrollPhysics(),
       padding: EdgeInsets.zero,
       children: [
         ...children,
@@ -126,9 +127,9 @@ class _HomepageBody extends ConsumerWidget {
             newProvider: homepageNewArrivalsProvider,
           ),
         if (showDevInfo) ...[
-          const SizedBox(height: 24),
+          SizedBox(height: 24),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: EdgeInsets.symmetric(horizontal: 16),
             child: Builder(
               builder: (context) {
                 final bootstrap = ref.watch(bootstrapProvider).valueOrNull;
@@ -147,7 +148,7 @@ class _HomepageBody extends ConsumerWidget {
             ),
           ),
         ],
-        const SizedBox(height: 24),
+        SizedBox(height: 24),
       ],
     );
   }
@@ -177,10 +178,7 @@ class _HomepageBody extends ConsumerWidget {
                   ? () => _openHref(context, announcement?['link']?.toString())
                   : null,
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 child: Text(
                   announcement!['text'].toString(),
                   style: Theme.of(
@@ -194,7 +192,7 @@ class _HomepageBody extends ConsumerWidget {
       ],
       'hero': [
         Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -207,7 +205,7 @@ class _HomepageBody extends ConsumerWidget {
                 )
               else
                 Text(
-                  'Welcome to $name',
+                  context.l10n.welcomeToStore(name),
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
               if (hero['headline_highlight']?.toString().isNotEmpty == true)
@@ -219,14 +217,11 @@ class _HomepageBody extends ConsumerWidget {
                 ),
               if (hero['subheadline']?.toString().isNotEmpty == true)
                 Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: EdgeInsets.only(top: 8),
                   child: Text(hero['subheadline'].toString()),
                 ),
-              if (tagline != null) ...[
-                const SizedBox(height: 8),
-                Text(tagline),
-              ],
-              const SizedBox(height: 16),
+              if (tagline != null) ...[SizedBox(height: 8), Text(tagline)],
+              SizedBox(height: 16),
               Wrap(
                 spacing: 12,
                 runSpacing: 12,
@@ -237,7 +232,8 @@ class _HomepageBody extends ConsumerWidget {
                       hero['cta_primary_href']?.toString(),
                     ),
                     child: Text(
-                      hero['cta_primary_label']?.toString() ?? 'Shop products',
+                      hero['cta_primary_label']?.toString() ??
+                          context.l10n.shopProducts,
                     ),
                   ),
                   if (hero['cta_secondary_label']?.toString().isNotEmpty ??
@@ -256,7 +252,7 @@ class _HomepageBody extends ConsumerWidget {
         ),
         if (heroImage != null)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: EdgeInsets.symmetric(horizontal: 16),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: AspectRatio(
@@ -281,14 +277,14 @@ class _HomepageBody extends ConsumerWidget {
       ],
       'featured_categories': [
         if (featured.isNotEmpty) ...[
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           SizedBox(
             height: 120,
             child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: EdgeInsets.symmetric(horizontal: 16),
               scrollDirection: Axis.horizontal,
               itemCount: featured.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              separatorBuilder: (_, _) => SizedBox(width: 12),
               itemBuilder: (context, i) {
                 final cat = featured[i];
                 final slug = cat['slug']?.toString();
@@ -314,11 +310,11 @@ class _HomepageBody extends ConsumerWidget {
                                     color: Theme.of(
                                       context,
                                     ).colorScheme.surfaceContainerHighest,
-                                    child: const Icon(Icons.category),
+                                    child: Icon(Icons.category),
                                   ),
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: 4),
                         Text(
                           cat['label']?.toString() ?? '',
                           maxLines: 2,
@@ -339,7 +335,7 @@ class _HomepageBody extends ConsumerWidget {
         for (final item in merch.trustItems)
           if (item['enabled'] != false)
             ListTile(
-              leading: const Icon(Icons.verified_outlined),
+              leading: Icon(Icons.verified_outlined),
               title: Text(item['title']?.toString() ?? ''),
               subtitle: Text(item['description']?.toString() ?? ''),
             ),
@@ -352,17 +348,17 @@ class _HomepageBody extends ConsumerWidget {
       ],
       'promo_banner': [
         if (promo?['enabled'] == true) ...[
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: EdgeInsets.symmetric(horizontal: 16),
             child: Material(
               color: parseStoreSeedColor(
                 promo?['bg_color']?.toString(),
-                fallback: const Color(0xFF1e293b),
+                fallback: Color(0xFF1e293b),
               ),
               borderRadius: BorderRadius.circular(12),
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -376,10 +372,10 @@ class _HomepageBody extends ConsumerWidget {
                     if (promo?['body'] != null)
                       Text(
                         promo!['body'].toString(),
-                        style: const TextStyle(color: Colors.white70),
+                        style: TextStyle(color: Colors.white70),
                       ),
                     if (asJsonMap(promo?['cta'])?['label'] != null) ...[
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8),
                       TextButton(
                         onPressed: () => _openHref(
                           context,
@@ -432,13 +428,13 @@ class _EmptyCatalogHint extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final best = ref.watch(bestProvider).valueOrNull;
     final newest = ref.watch(newProvider).valueOrNull;
-    if (best == null || newest == null) return const SizedBox.shrink();
-    if (best.isNotEmpty || newest.isNotEmpty) return const SizedBox.shrink();
+    if (best == null || newest == null) return SizedBox.shrink();
+    if (best.isNotEmpty || newest.isNotEmpty) return SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(16),
       child: Card(
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16),
           child: Text(
             'No products are visible yet. Seed the store with '
             'storefuse-bridge/scripts/local-fixtures.php or add catalog items in WooCommerce.',
@@ -461,22 +457,22 @@ class _ProductRow extends ConsumerWidget {
     final cardConfig = ref.watch(appUiConfigProvider).productCard;
     final productsAsync = ref.watch(provider);
     return productsAsync.when(
-      loading: () => const SizedBox.shrink(),
+      loading: () => SizedBox.shrink(),
       error: (_, _) => ListTile(
-        title: Text('Unable to load $title'),
+        title: Text(context.l10n.loadSectionFailed(title)),
         trailing: IconButton(
-          tooltip: 'Retry',
-          icon: const Icon(Icons.refresh),
+          tooltip: context.l10n.retry,
+          icon: Icon(Icons.refresh),
           onPressed: () => ref.invalidate(provider),
         ),
       ),
       data: (products) {
-        if (products.isEmpty) return const SizedBox.shrink();
+        if (products.isEmpty) return SizedBox.shrink();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+              padding: EdgeInsets.fromLTRB(16, 24, 16, 8),
               child: Text(
                 title,
                 style: Theme.of(context).textTheme.titleMedium,
@@ -485,10 +481,10 @@ class _ProductRow extends ConsumerWidget {
             SizedBox(
               height: 220 + 80 * MediaQuery.textScalerOf(context).scale(1),
               child: ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: EdgeInsets.symmetric(horizontal: 16),
                 scrollDirection: Axis.horizontal,
                 itemCount: products.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 12),
+                separatorBuilder: (_, _) => SizedBox(width: 12),
                 itemBuilder: (_, i) => SizedBox(
                   width: 160,
                   child: ProductCard(

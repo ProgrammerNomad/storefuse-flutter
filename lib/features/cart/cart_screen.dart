@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -71,9 +72,9 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     final freeShippingLabel = store?['free_shipping_label']?.toString();
 
     return AppScaffold(
-      title: 'Cart',
+      title: context.l10n.cart,
       body: cart.loading && data == null
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : Column(
               children: [
                 FutureBuilder<Map<String, dynamic>>(
@@ -82,18 +83,20 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     final pending = snapshot.data?['pending'] == true;
                     final key = snapshot.data?['key']?.toString();
                     if (!pending && (key == null || key.isEmpty)) {
-                      return const SizedBox.shrink();
+                      return SizedBox.shrink();
                     }
                     return ListTile(
-                      leading: const Icon(Icons.receipt_long_outlined),
+                      leading: Icon(Icons.receipt_long_outlined),
                       title: Text(
                         pending
-                            ? 'Recover previous checkout'
-                            : 'View your latest order',
+                            ? context.l10n.recoverPreviousCheckout
+                            : context.l10n.viewYourLatestOrder,
                       ),
                       subtitle: pending
-                          ? const Text(
-                              'Check the previous attempt before placing another order.',
+                          ? Text(
+                              context
+                                  .l10n
+                                  .checkThePreviousAttemptBeforePlacingAnotherOrder,
                             )
                           : null,
                       onTap: () => context.push(
@@ -108,15 +111,17 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     actions: [
                       TextButton(
                         onPressed: _refresh,
-                        child: const Text('Retry'),
+                        child: Text(context.l10n.retry),
                       ),
                     ],
                   ),
                 if (items.isNotEmpty && cartUi.showGuestPrompt)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
                     child: GuestLoginPromptBanner(
-                      message: 'Sign in to use your saved addresses and speed up checkout.',
+                      message: context
+                          .l10n
+                          .signInToUseYourSavedAddressesAndSpeedUpCheckout,
                       padding: EdgeInsets.zero,
                     ),
                   ),
@@ -125,20 +130,18 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     onRefresh: _refresh,
                     child: items.isEmpty
                         ? ListView(
-                            physics: const AlwaysScrollableScrollPhysics(),
+                            physics: AlwaysScrollableScrollPhysics(),
                             children: [
                               EmptyStateView(
-                                title: 'Your cart is empty',
-                                actionLabel: 'Continue shopping',
-                                onAction: () => _openEmptyCta(
-                                  context,
-                                  cartUi.emptyCtaHref,
-                                ),
+                                title: context.l10n.yourCartIsEmpty,
+                                actionLabel: context.l10n.continueShopping,
+                                onAction: () =>
+                                    _openEmptyCta(context, cartUi.emptyCtaHref),
                               ),
                             ],
                           )
                         : ListView.builder(
-                            physics: const AlwaysScrollableScrollPhysics(),
+                            physics: AlwaysScrollableScrollPhysics(),
                             itemCount: items.length,
                             itemBuilder: (context, index) {
                               final line = items[index];
@@ -151,17 +154,21 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                               );
                               final thumb = productThumbnailUrl(product);
                               final variationMap = asJsonMap(line['variation']);
-                              final variationText = variationMap != null && variationMap.isNotEmpty
-                                  ? variationMap.entries.map((e) => '${e.key}: ${e.value}').join(' · ')
+                              final variationText =
+                                  variationMap != null &&
+                                      variationMap.isNotEmpty
+                                  ? variationMap.entries
+                                        .map((e) => '${e.key}: ${e.value}')
+                                        .join(' Â· ')
                                   : null;
                               return Dismissible(
                                 key: ValueKey(key),
                                 direction: DismissDirection.endToStart,
                                 background: Container(
                                   color: Theme.of(context).colorScheme.error,
-                                  alignment: Alignment.centerRight,
-                                  padding: const EdgeInsets.only(right: 16),
-                                  child: const Icon(
+                                  alignment: AlignmentDirectional.centerEnd,
+                                  padding: EdgeInsetsDirectional.only(end: 16),
+                                  child: Icon(
                                     Icons.delete,
                                     color: Colors.white,
                                   ),
@@ -175,20 +182,28 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                                     size: 48,
                                   ),
                                   title: Text(
-                                    product['name']?.toString() ?? 'Item',
+                                    product['name']?.toString() ??
+                                        context.l10n.item,
                                   ),
                                   subtitle: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      if (variationText != null && variationText.isNotEmpty)
+                                      if (variationText != null &&
+                                          variationText.isNotEmpty)
                                         Padding(
-                                          padding: const EdgeInsets.only(bottom: 2),
+                                          padding: EdgeInsets.only(bottom: 2),
                                           child: Text(
                                             variationText,
-                                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                              color: Theme.of(context).colorScheme.onSurfaceVariant,
-                                            ),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall
+                                                ?.copyWith(
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .onSurfaceVariant,
+                                                ),
                                           ),
                                         ),
                                       PriceText(
@@ -202,7 +217,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       IconButton(
-                                        icon: const Icon(Icons.remove),
+                                        icon: Icon(Icons.remove),
                                         onPressed: qty <= 1
                                             ? () => ref
                                                   .read(cartProvider.notifier)
@@ -216,7 +231,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                                       ),
                                       Text('$qty'),
                                       IconButton(
-                                        icon: const Icon(Icons.add),
+                                        icon: Icon(Icons.add),
                                         onPressed: () => ref
                                             .read(cartProvider.notifier)
                                             .updateLine(
@@ -243,7 +258,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     ),
                   if (coupons.isNotEmpty)
                     Padding(
-                      padding: const EdgeInsets.symmetric(
+                      padding: EdgeInsets.symmetric(
                         horizontal: 12,
                         vertical: 4,
                       ),
@@ -276,19 +291,19 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     ),
                   if (cartUi.showCoupon)
                     Padding(
-                      padding: const EdgeInsets.all(12),
+                      padding: EdgeInsets.all(12),
                       child: Row(
                         children: [
                           Expanded(
                             child: TextField(
                               controller: _couponController,
-                              decoration: const InputDecoration(
-                                labelText: 'Coupon code',
+                              decoration: InputDecoration(
+                                labelText: context.l10n.couponCode,
                               ),
                             ),
                           ),
                           IconButton(
-                            icon: const Icon(Icons.check),
+                            icon: Icon(Icons.check),
                             onPressed: () async {
                               try {
                                 await ref
@@ -307,14 +322,21 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     ),
                   if (totals != null) ...[
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                       child: Container(
-                        padding: const EdgeInsets.all(14),
+                        padding: EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surfaceContainerHighest.withAlpha(50),
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.surfaceContainerHighest.withAlpha(50),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: Theme.of(context).colorScheme.outlineVariant.withAlpha(80),
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.outlineVariant.withAlpha(80),
                           ),
                         ),
                         child: Column(
@@ -322,17 +344,24 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text('Subtotal', style: Theme.of(context).textTheme.bodyMedium),
+                                Text(
+                                  context.l10n.subtotal,
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
                                 PriceText(price: asJsonMap(totals['subtotal'])),
                               ],
                             ),
-                            if (((asJsonMap(totals['discount'])?['raw'] as num?)?.toDouble() ?? 0) > 0) ...[
-                              const SizedBox(height: 6),
+                            if (((asJsonMap(totals['discount'])?['raw'] as num?)
+                                        ?.toDouble() ??
+                                    0) >
+                                0) ...[
+                              SizedBox(height: 6),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    'Discount',
+                                    context.l10n.discount,
                                     style: TextStyle(
                                       color: Colors.green.shade700,
                                       fontWeight: FontWeight.w500,
@@ -348,27 +377,47 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                                 ],
                               ),
                             ],
-                            if (((asJsonMap(totals['shipping'])?['raw'] as num?)?.toDouble() ?? 0) > 0) ...[
-                              const SizedBox(height: 6),
+                            if (((asJsonMap(totals['shipping'])?['raw'] as num?)
+                                        ?.toDouble() ??
+                                    0) >
+                                0) ...[
+                              SizedBox(height: 6),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text('Shipping', style: Theme.of(context).textTheme.bodyMedium),
-                                  PriceText(price: asJsonMap(totals['shipping'])),
+                                  Text(
+                                    context.l10n.shipping,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodyMedium,
+                                  ),
+                                  PriceText(
+                                    price: asJsonMap(totals['shipping']),
+                                  ),
                                 ],
                               ),
                             ],
-                            if (((asJsonMap(totals['tax'])?['raw'] as num?)?.toDouble() ?? 0) > 0) ...[
-                              const SizedBox(height: 6),
+                            if (((asJsonMap(totals['tax'])?['raw'] as num?)
+                                        ?.toDouble() ??
+                                    0) >
+                                0) ...[
+                              SizedBox(height: 6),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text('Tax', style: Theme.of(context).textTheme.bodyMedium),
+                                  Text(
+                                    context.l10n.tax,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodyMedium,
+                                  ),
                                   PriceText(price: asJsonMap(totals['tax'])),
                                 ],
                               ),
                             ],
-                            const Padding(
+                            Padding(
                               padding: EdgeInsets.symmetric(vertical: 8),
                               child: Divider(height: 1),
                             ),
@@ -376,17 +425,19 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'Total',
-                                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                  context.l10n.total,
+                                  style: Theme.of(context).textTheme.titleMedium
+                                      ?.copyWith(fontWeight: FontWeight.bold),
                                 ),
                                 PriceText(
                                   price: asJsonMap(totals['total']),
-                                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: Theme.of(context).colorScheme.primary,
-                                  ),
+                                  style: Theme.of(context).textTheme.titleMedium
+                                      ?.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.primary,
+                                      ),
                                 ),
                               ],
                             ),
@@ -397,12 +448,12 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                   ],
                   SafeArea(
                     child: Padding(
-                      padding: const EdgeInsets.all(16),
+                      padding: EdgeInsets.all(16),
                       child: SizedBox(
                         width: double.infinity,
                         child: FilledButton(
                           onPressed: () => context.push('/checkout'),
-                          child: const Text('Checkout'),
+                          child: Text(context.l10n.checkout),
                         ),
                       ),
                     ),
@@ -428,24 +479,24 @@ class _FreeShippingBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final subtotal = subtotalRaw is num ? subtotalRaw.toDouble() : 0.0;
-    if (subtotal <= 0) return const SizedBox.shrink();
+    if (subtotal <= 0) return SizedBox.shrink();
     final progress = (subtotal / threshold).clamp(0.0, 1.0);
     final remaining = threshold - subtotal;
     final message = remaining <= 0
         ? (label?.isNotEmpty == true
               ? label!
-              : 'You qualify for free shipping!')
+              : context.l10n.youQualifyForFreeShipping)
         : (label?.isNotEmpty == true
               ? label!
-              : 'Add ${remaining.toStringAsFixed(0)} more for free shipping');
+              : context.l10n.freeShippingRemaining(remaining.toStringAsFixed(0)));
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(message, style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           LinearProgressIndicator(value: progress),
         ],
       ),

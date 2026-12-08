@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -50,7 +51,7 @@ class AppScaffold extends ConsumerWidget {
           children: [
             if (logoUrl != null)
               Padding(
-                padding: const EdgeInsets.only(right: 8),
+                padding: EdgeInsetsDirectional.only(end: 8),
                 child: StoreLogo(
                   logoUrl: logoUrl,
                   height: 28,
@@ -65,18 +66,18 @@ class AppScaffold extends ConsumerWidget {
           ...?actions,
           if (!onMainTab && modules['cart'] != false)
             IconButton(
-              tooltip: 'Cart',
+              tooltip: context.l10n.cart,
               icon: Badge(
                 isLabelVisible: count > 0,
                 label: Text('$count'),
-                child: const Icon(Icons.shopping_cart_outlined),
+                child: Icon(Icons.shopping_cart_outlined),
               ),
               onPressed: () => context.push('/cart'),
             ),
           if (!onMainTab && modules['account'] != false)
             IconButton(
-              tooltip: 'Account',
-              icon: const Icon(Icons.person_outline),
+              tooltip: context.l10n.account,
+              icon: Icon(Icons.person_outline),
               onPressed: () => context.push('/account'),
             ),
         ],
@@ -113,31 +114,31 @@ class _StoreBottomNav extends ConsumerWidget {
       if (modules['cart'] != false) '/cart',
       if (modules['account'] != false) '/account',
     ];
-    if (routes.length < 2) return const SizedBox.shrink();
+    if (routes.length < 2) return SizedBox.shrink();
 
     final destinations = <NavigationDestination>[
-      const NavigationDestination(
+      NavigationDestination(
         icon: Icon(Icons.home_outlined),
-        label: 'Home',
+        label: context.l10n.home,
       ),
       if (modules['products'] != false)
-        const NavigationDestination(
+        NavigationDestination(
           icon: Icon(Icons.storefront_outlined),
-          label: 'Shop',
+          label: context.l10n.shop,
         ),
       if (modules['cart'] != false)
         NavigationDestination(
           icon: Badge(
             isLabelVisible: cartCount > 0,
             label: Text('$cartCount'),
-            child: const Icon(Icons.shopping_cart_outlined),
+            child: Icon(Icons.shopping_cart_outlined),
           ),
-          label: 'Cart',
+          label: context.l10n.cart,
         ),
       if (modules['account'] != false)
-        const NavigationDestination(
+        NavigationDestination(
           icon: Icon(Icons.person_outline),
-          label: 'Account',
+          label: context.l10n.account,
         ),
     ];
 
@@ -169,7 +170,7 @@ class _AppDrawer extends ConsumerWidget {
     final mainItems = navAsync.valueOrNull?['main'];
     final dynamicItems = mainItems is List && mainItems.isNotEmpty
         ? asJsonList(mainItems)
-        : _defaultNavItems();
+        : _defaultNavItems(context);
 
     return Drawer(
       child: ListView(
@@ -189,7 +190,7 @@ class _AppDrawer extends ConsumerWidget {
                 ),
                 if (ref.watch(storeTaglineProvider) != null)
                   Padding(
-                    padding: const EdgeInsets.only(top: 8),
+                    padding: EdgeInsets.only(top: 8),
                     child: Text(
                       ref.watch(storeTaglineProvider)!,
                       style: Theme.of(context).textTheme.bodySmall,
@@ -201,7 +202,7 @@ class _AppDrawer extends ConsumerWidget {
           for (final item in dynamicItems)
             if (_moduleAvailable(item['href']?.toString() ?? '', modules))
               ListTile(
-                leading: const Icon(Icons.link),
+                leading: Icon(Icons.link),
                 title: Text(item['label']?.toString() ?? ''),
                 onTap: () {
                   Navigator.pop(context);
@@ -213,11 +214,11 @@ class _AppDrawer extends ConsumerWidget {
                   }
                 },
               ),
-          if (modules['orders'] != false) const Divider(),
+          if (modules['orders'] != false) Divider(),
           if (modules['orders'] != false)
             ListTile(
-              leading: const Icon(Icons.receipt_long_outlined),
-              title: const Text('Orders'),
+              leading: Icon(Icons.receipt_long_outlined),
+              title: Text(context.l10n.orders),
               onTap: () {
                 Navigator.pop(context);
                 context.push('/orders');
@@ -237,12 +238,12 @@ class _AppDrawer extends ConsumerWidget {
         false;
   }
 
-  List<JsonMap> _defaultNavItems() {
+  List<JsonMap> _defaultNavItems(BuildContext context) {
     return [
-      {'label': 'Home', 'href': '/home'},
-      {'label': 'Products', 'href': '/products'},
-      {'label': 'Categories', 'href': '/categories'},
-      {'label': 'Search', 'href': '/search'},
+      {'label': context.l10n.home, 'href': '/home'},
+      {'label': context.l10n.products, 'href': '/products'},
+      {'label': context.l10n.categories, 'href': '/categories'},
+      {'label': context.l10n.search, 'href': '/search'},
     ];
   }
 }

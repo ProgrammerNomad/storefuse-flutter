@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -42,10 +43,10 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
   Future<void> _request() async {
     final confirmed = await showConfirmDialog(
       context,
-      title: 'Request account deletion?',
+      title: context.l10n.requestAccountDeletion2,
       message:
           'The store administrator will remove your customer account and process your personal data request. Required order records may be retained under the store privacy policy.',
-      confirmLabel: 'Request deletion',
+      confirmLabel: context.l10n.requestDeletion,
     );
     if (!confirmed || !mounted) return;
     setState(() => _busy = true);
@@ -55,7 +56,8 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
       if (mounted) {
         setState(
           () => _message =
-              result.data['message']?.toString() ?? 'Request received.',
+              result.data['message']?.toString() ??
+              context.l10n.requestReceived,
         );
       }
     } catch (e) {
@@ -67,18 +69,22 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Privacy and account deletion')),
+    appBar: AppBar(title: Text(context.l10n.privacyAndAccountDeletion)),
     body: ListView(
-      padding: const EdgeInsets.all(24),
+      padding: EdgeInsets.all(24),
       children: [
-        const Text(
-          'You can request deletion from here. The store processes requests through its privacy tools. Deleting the app alone does not delete your account.',
+        Text(
+          context
+              .l10n
+              .youCanRequestDeletionFromHereTheStoreProcessesRequestsThroughItsPrivacyToolsDeletingTheAppAloneDoesNotDeleteYourAccount,
         ),
-        const SizedBox(height: 24),
+        SizedBox(height: 24),
         if (_message != null) Text(_message!),
         FilledButton(
           onPressed: _busy ? null : _request,
-          child: Text(_busy ? 'Sending request…' : 'Request account deletion'),
+          child: Text(
+            _busy ? 'Sending request…' : context.l10n.requestAccountDeletion,
+          ),
         ),
       ],
     ),

@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -65,7 +66,9 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
       return ListTile(
         title: Row(
           children: [
-            Expanded(child: Text(r['author']?.toString() ?? 'Customer')),
+            Expanded(
+              child: Text(r['author']?.toString() ?? context.l10n.customer),
+            ),
             if (rating > 0)
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -84,8 +87,8 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
           r['content']?.toString() ?? r['review']?.toString() ?? '',
         ),
         trailing: verified
-            ? const Chip(
-                label: Text('Verified'),
+            ? Chip(
+                label: Text(context.l10n.verified),
                 visualDensity: VisualDensity.compact,
               )
             : null,
@@ -106,12 +109,12 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
     final cardConfig = ref.watch(appUiConfigProvider).productCard;
 
     return AppScaffold(
-      title: 'Product',
+      title: context.l10n.product,
       actions: [
         if (pdpUi.showShare)
           IconButton(
-            icon: const Icon(Icons.share_outlined),
-            tooltip: 'Share product',
+            icon: Icon(Icons.share_outlined),
+            tooltip: context.l10n.shareProduct,
             onPressed: () async {
               final data = await _productFuture;
               final slug = data['slug']?.toString();
@@ -130,7 +133,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         future: _productFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
             return ErrorView(
@@ -179,13 +182,15 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
 
           Future<void> addToCart() async {
             try {
-              await ref.read(cartProvider.notifier).addProduct(
+              await ref
+                  .read(cartProvider.notifier)
+                  .addProduct(
                     productId: product.id,
                     quantity: _quantity,
                     variationId: variationId,
                   );
               if (context.mounted) {
-                SnackBarHelper.showMessage(context, 'Added to cart');
+                SnackBarHelper.showMessage(context, context.l10n.addedToCart);
               }
             } on StoreFuseApiException catch (e) {
               if (!context.mounted) return;
@@ -194,277 +199,272 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
           }
 
           final addButton = LoadingButton(
-            label: 'Add to cart',
+            label: context.l10n.addToCart,
             loading: ref.watch(cartProvider).loading,
             onPressed: !canAdd ? null : addToCart,
           );
 
           final scrollContent = <Widget>[
-              if (images.isNotEmpty)
-                ProductGallery(key: ValueKey(variationId), images: images),
-              const SizedBox(height: 12),
+            if (images.isNotEmpty)
+              ProductGallery(key: ValueKey(variationId), images: images),
+            SizedBox(height: 12),
+            Text(
+              product.name,
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            if (pdpUi.showSku && sku != null && sku.isNotEmpty) ...[
+              SizedBox(height: 4),
               Text(
-                product.name,
-                style: Theme.of(context).textTheme.headlineSmall,
+                'SKU: $sku',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.outline,
+                ),
               ),
-              if (pdpUi.showSku && sku != null && sku.isNotEmpty) ...[
-                const SizedBox(height: 4),
-                Text(
-                  'SKU: $sku',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.outline,
-                  ),
-                ),
-              ],
-              if (productOnSale(selectedProduct))
-                const Padding(
-                  padding: EdgeInsets.only(top: 4),
-                  child: SaleBadge(),
-                ),
-              Row(
-                children: [
-                  PriceText(price: asJsonMap(selectedProduct['price'])),
-                  if (productOnSale(selectedProduct)) ...[
-                    const SizedBox(width: 8),
-                    Text(
-                      priceFormatted(asJsonMap(selectedProduct['regular_price'])),
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        decoration: TextDecoration.lineThrough,
-                        color: Theme.of(context).colorScheme.outline,
-                      ),
+            ],
+            if (productOnSale(selectedProduct))
+              Padding(padding: EdgeInsets.only(top: 4), child: SaleBadge()),
+            Row(
+              children: [
+                PriceText(price: asJsonMap(selectedProduct['price'])),
+                if (productOnSale(selectedProduct)) ...[
+                  SizedBox(width: 8),
+                  Text(
+                    priceFormatted(asJsonMap(selectedProduct['regular_price'])),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      decoration: TextDecoration.lineThrough,
+                      color: Theme.of(context).colorScheme.outline,
                     ),
-                  ],
+                  ),
                 ],
-              ),
-              const SizedBox(height: 8),
-              StockBadge(product: selectedProduct),
-              if (features['pincode_serviceability'] == true)
-                _DeliveryPincodeCheck(),
-              if (!product.inStock && features['stock_alerts'] == true)
-                _BackInStockNotify(slug: widget.slug),
-              if (product.isVariable) ...[
-                const SizedBox(height: 16),
-                ...product.attributes.where((a) => a['variation'] != false).map(
-                  (attr) {
-                    final name = attr['name']?.toString() ?? 'Option';
-                    final optionValues = asJsonList(attr['option_values']);
-                    final rawOptions = attr['options'];
-                    final options = optionValues.isNotEmpty
-                        ? optionValues
-                              .map((o) => o['value'].toString())
-                              .toList()
-                        : rawOptions is List
-                        ? rawOptions.map((o) => o.toString()).toList()
-                        : <String>[];
-                    String optionLabel(String value) =>
-                        optionValues
-                            .where((o) => o['value'] == value)
-                            .firstOrNull?['label']
-                            ?.toString() ??
-                        value;
-                    if (options.isEmpty) return const SizedBox.shrink();
-                    final selectable = options
-                        .where(
-                          (o) => variationOptionIsAvailable(
-                            variations: product.variations,
-                            productAttributes: product.attributes,
-                            attributeName: name,
-                            optionValue: o,
-                            selectedOptions: _selectedOptions,
+              ],
+            ),
+            SizedBox(height: 8),
+            StockBadge(product: selectedProduct),
+            if (features['pincode_serviceability'] == true)
+              _DeliveryPincodeCheck(),
+            if (!product.inStock && features['stock_alerts'] == true)
+              _BackInStockNotify(slug: widget.slug),
+            if (product.isVariable) ...[
+              SizedBox(height: 16),
+              ...product.attributes.where((a) => a['variation'] != false).map((
+                attr,
+              ) {
+                final name = attr['name']?.toString() ?? context.l10n.option;
+                final optionValues = asJsonList(attr['option_values']);
+                final rawOptions = attr['options'];
+                final options = optionValues.isNotEmpty
+                    ? optionValues.map((o) => o['value'].toString()).toList()
+                    : rawOptions is List
+                    ? rawOptions.map((o) => o.toString()).toList()
+                    : <String>[];
+                String optionLabel(String value) =>
+                    optionValues
+                        .where((o) => o['value'] == value)
+                        .firstOrNull?['label']
+                        ?.toString() ??
+                    value;
+                if (options.isEmpty) return SizedBox.shrink();
+                final selectable = options
+                    .where(
+                      (o) => variationOptionIsAvailable(
+                        variations: product.variations,
+                        productAttributes: product.attributes,
+                        attributeName: name,
+                        optionValue: o,
+                        selectedOptions: _selectedOptions,
+                      ),
+                    )
+                    .toList();
+                final current = _selectedOptions[name];
+                if (current != null &&
+                    current.isNotEmpty &&
+                    !selectable.contains(current)) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (!mounted) return;
+                    setState(() => _selectedOptions.remove(name));
+                  });
+                }
+                return Padding(
+                  padding: EdgeInsets.only(bottom: 8),
+                  child: DropdownButtonFormField<String>(
+                    initialValue:
+                        current?.isNotEmpty == true &&
+                            selectable.contains(current)
+                        ? current
+                        : null,
+                    decoration: InputDecoration(labelText: name),
+                    items: selectable
+                        .map(
+                          (o) => DropdownMenuItem(
+                            value: o,
+                            child: Text(optionLabel(o)),
                           ),
                         )
-                        .toList();
-                    final current = _selectedOptions[name];
-                    if (current != null &&
-                        current.isNotEmpty &&
-                        !selectable.contains(current)) {
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (!mounted) return;
-                        setState(() => _selectedOptions.remove(name));
-                      });
-                    }
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: DropdownButtonFormField<String>(
-                        initialValue: current?.isNotEmpty == true &&
-                                selectable.contains(current)
-                            ? current
-                            : null,
-                        decoration: InputDecoration(labelText: name),
-                        items: selectable
-                            .map(
-                              (o) => DropdownMenuItem(
-                                value: o,
-                                child: Text(optionLabel(o)),
-                              ),
-                            )
-                            .toList(),
-                        onChanged: product.inStock && selectable.isNotEmpty
-                            ? (v) => setState(() {
-                                if (v != null) {
-                                  _selectedOptions[name] = v;
-                                } else {
-                                  _selectedOptions.remove(name);
-                                }
-                              })
-                            : null,
-                      ),
-                    );
-                  },
-                ),
-                if (product.isVariable &&
-                    variationId == null &&
-                    product.inStock)
-                  Text(
-                    'Select all options',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-              ],
-              if (product.description != null &&
-                  product.description!.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                StoreHtml(html: product.description!),
-              ],
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  IconButton(
-                    onPressed: _quantity > 1
-                        ? () => setState(() => _quantity--)
+                        .toList(),
+                    onChanged: product.inStock && selectable.isNotEmpty
+                        ? (v) => setState(() {
+                            if (v != null) {
+                              _selectedOptions[name] = v;
+                            } else {
+                              _selectedOptions.remove(name);
+                            }
+                          })
                         : null,
-                    icon: const Icon(Icons.remove_circle_outline),
                   ),
-                  Text(
-                    '$_quantity',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  IconButton(
-                    onPressed: () => setState(() => _quantity++),
-                    icon: const Icon(Icons.add_circle_outline),
-                  ),
-                  const Spacer(),
-                  if (modules['wishlist'] == true && pdpUi.showWishlist)
-                    IconButton(
-                      icon: Icon(
-                        ref
-                                    .watch(wishlistIdsProvider)
-                                    .valueOrNull
-                                    ?.contains(product.id) ==
-                                true
-                            ? Icons.favorite
-                            : Icons.favorite_border,
-                      ),
-                      onPressed: () async {
-                        if (!ref.read(isLoggedInProvider)) {
-                          if (context.mounted) context.push('/auth/login');
-                          return;
-                        }
-                        try {
-                          final inList =
-                              ref
-                                  .read(wishlistIdsProvider)
-                                  .valueOrNull
-                                  ?.contains(product.id) ==
-                              true;
-                          if (inList) {
-                            await ref
-                                .read(wishlistIdsProvider.notifier)
-                                .remove(product.id);
-                          } else {
-                            await ref
-                                .read(wishlistIdsProvider.notifier)
-                                .add(product.id);
-                          }
-                          if (context.mounted) {
-                            if (!context.mounted) return;
-                            SnackBarHelper.showMessage(
-                              context,
-                              inList
-                                  ? 'Removed from wishlist'
-                                  : 'Added to wishlist',
-                            );
-                          }
-                        } on StoreFuseApiException catch (e) {
-                          if (!context.mounted) return;
-                          SnackBarHelper.showException(context, e);
-                        }
-                      },
-                    ),
-                ],
-              ),
-              if (!pdpUi.stickyAddToCart) addButton,
-              if (visibleRelated.isNotEmpty) ...[
-                const SizedBox(height: 24),
+                );
+              }),
+              if (product.isVariable && variationId == null && product.inStock)
                 Text(
-                  'Related products',
+                  context.l10n.selectAllOptions,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+            ],
+            if (product.description != null &&
+                product.description!.isNotEmpty) ...[
+              SizedBox(height: 16),
+              StoreHtml(html: product.description!),
+            ],
+            SizedBox(height: 16),
+            Row(
+              children: [
+                IconButton(
+                  onPressed: _quantity > 1
+                      ? () => setState(() => _quantity--)
+                      : null,
+                  icon: Icon(Icons.remove_circle_outline),
+                ),
+                Text(
+                  '$_quantity',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
-                const SizedBox(height: 8),
-                SizedBox(
-                  height: 240,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: visibleRelated.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: 8),
-                    itemBuilder: (_, i) => SizedBox(
-                      width: 160,
-                      child: ProductCard(
-                        product: visibleRelated[i],
-                        cardConfig: cardConfig,
-                      ),
+                IconButton(
+                  onPressed: () => setState(() => _quantity++),
+                  icon: Icon(Icons.add_circle_outline),
+                ),
+                Spacer(),
+                if (modules['wishlist'] == true && pdpUi.showWishlist)
+                  IconButton(
+                    icon: Icon(
+                      ref
+                                  .watch(wishlistIdsProvider)
+                                  .valueOrNull
+                                  ?.contains(product.id) ==
+                              true
+                          ? Icons.favorite
+                          : Icons.favorite_border,
+                    ),
+                    onPressed: () async {
+                      if (!ref.read(isLoggedInProvider)) {
+                        if (context.mounted) context.push('/auth/login');
+                        return;
+                      }
+                      try {
+                        final inList =
+                            ref
+                                .read(wishlistIdsProvider)
+                                .valueOrNull
+                                ?.contains(product.id) ==
+                            true;
+                        if (inList) {
+                          await ref
+                              .read(wishlistIdsProvider.notifier)
+                              .remove(product.id);
+                        } else {
+                          await ref
+                              .read(wishlistIdsProvider.notifier)
+                              .add(product.id);
+                        }
+                        if (context.mounted) {
+                          if (!context.mounted) return;
+                          SnackBarHelper.showMessage(
+                            context,
+                            inList
+                                ? context.l10n.removedFromWishlist
+                                : context.l10n.addedToWishlist,
+                          );
+                        }
+                      } on StoreFuseApiException catch (e) {
+                        if (!context.mounted) return;
+                        SnackBarHelper.showException(context, e);
+                      }
+                    },
+                  ),
+              ],
+            ),
+            if (!pdpUi.stickyAddToCart) addButton,
+            if (visibleRelated.isNotEmpty) ...[
+              SizedBox(height: 24),
+              Text(
+                context.l10n.relatedProducts,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              SizedBox(height: 8),
+              SizedBox(
+                height: 240,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: visibleRelated.length,
+                  separatorBuilder: (_, _) => SizedBox(width: 8),
+                  itemBuilder: (_, i) => SizedBox(
+                    width: 160,
+                    child: ProductCard(
+                      product: visibleRelated[i],
+                      cardConfig: cardConfig,
                     ),
                   ),
                 ),
-              ],
-              if (reviewsEnabled && pdpUi.showReviews) ...[
-                const SizedBox(height: 32),
-                Text('Reviews', style: Theme.of(context).textTheme.titleMedium),
-                FutureBuilder<({List<JsonMap> reviews, JsonMap? ratingStats})>(
-                  future: _reviewsFuture,
-                  builder: (context, revSnap) {
-                    if (revSnap.hasError) {
-                      return ErrorView(
-                        message: 'Could not load reviews.',
-                        onRetry: () => setState(() {
-                          _reviewsFuture = ref
-                              .read(catalogRepositoryProvider)
-                              .reviewsData(product.id);
-                        }),
-                      );
-                    }
-                    if (!revSnap.hasData) {
-                      return const Padding(
-                        padding: EdgeInsets.all(8),
-                        child: LinearProgressIndicator(),
-                      );
-                    }
-                    final bundle = revSnap.data!;
-                    final reviews = bundle.reviews;
-                    final avg =
-                        bundle.ratingStats?['average'] ??
-                        bundle.ratingStats?['average_rating'];
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (avg != null) Text('Average rating: $avg'),
-                        if (reviews.isEmpty)
-                          const Text('No reviews yet.')
-                        else
-                          ..._reviewTiles(reviews),
-                      ],
+              ),
+            ],
+            if (reviewsEnabled && pdpUi.showReviews) ...[
+              SizedBox(height: 32),
+              Text(
+                context.l10n.reviews,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              FutureBuilder<({List<JsonMap> reviews, JsonMap? ratingStats})>(
+                future: _reviewsFuture,
+                builder: (context, revSnap) {
+                  if (revSnap.hasError) {
+                    return ErrorView(
+                      message: context.l10n.couldNotLoadReviews,
+                      onRetry: () => setState(() {
+                        _reviewsFuture = ref
+                            .read(catalogRepositoryProvider)
+                            .reviewsData(product.id);
+                      }),
                     );
-                  },
-                ),
-                if (ref.watch(isLoggedInProvider))
-                  _ReviewForm(productId: product.id),
-              ],
+                  }
+                  if (!revSnap.hasData) {
+                    return Padding(
+                      padding: EdgeInsets.all(8),
+                      child: LinearProgressIndicator(),
+                    );
+                  }
+                  final bundle = revSnap.data!;
+                  final reviews = bundle.reviews;
+                  final avg =
+                      bundle.ratingStats?['average'] ??
+                      bundle.ratingStats?['average_rating'];
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (avg != null) Text(context.l10n.averageRating(avg.toString())),
+                      if (reviews.isEmpty)
+                        Text(context.l10n.noReviewsYet)
+                      else
+                        ..._reviewTiles(reviews),
+                    ],
+                  );
+                },
+              ),
+              if (ref.watch(isLoggedInProvider))
+                _ReviewForm(productId: product.id),
+            ],
           ];
 
           if (!pdpUi.stickyAddToCart) {
             return ListView(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.all(16),
               children: scrollContent,
             );
           }
@@ -473,7 +473,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
             children: [
               Expanded(
                 child: ListView(
-                  padding: const EdgeInsets.all(16),
+                  padding: EdgeInsets.all(16),
                   children: scrollContent,
                 ),
               ),
@@ -482,11 +482,8 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                 child: SafeArea(
                   top: false,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: addButton,
-                    ),
+                    padding: EdgeInsets.fromLTRB(16, 12, 16, 12),
+                    child: SizedBox(width: double.infinity, child: addButton),
                   ),
                 ),
               ),
@@ -529,8 +526,8 @@ class _DeliveryPincodeCheckState extends ConsumerState<_DeliveryPincodeCheck> {
           data['serviceable'] == true || data['is_serviceable'] == true;
       setState(() {
         _message = serviceable
-            ? 'Delivery available to $pin'
-            : 'Delivery may not be available to $pin';
+            ? context.l10n.deliveryAvailableTo(pin)
+            : context.l10n.deliveryUnavailableTo(pin);
       });
     } on StoreFuseApiException catch (e) {
       setState(() => _message = e.message);
@@ -542,41 +539,41 @@ class _DeliveryPincodeCheckState extends ConsumerState<_DeliveryPincodeCheck> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 12),
+      padding: EdgeInsets.only(top: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Check delivery', style: Theme.of(context).textTheme.titleSmall),
+          Text(
+            context.l10n.checkDelivery,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
           Row(
             children: [
               Expanded(
                 child: TextField(
                   controller: _controller,
-                  decoration: const InputDecoration(
-                    labelText: 'Pincode / postal code',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.pincodePostalCode,
                   ),
                   keyboardType: TextInputType.text,
                   onSubmitted: (_) => _check(),
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               FilledButton(
                 onPressed: _loading ? null : _check,
                 child: _loading
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 18,
                         height: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Check'),
+                    : Text(context.l10n.check),
               ),
             ],
           ),
           if (_message != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(_message!),
-            ),
+            Padding(padding: EdgeInsets.only(top: 8), child: Text(_message!)),
         ],
       ),
     );
@@ -607,14 +604,14 @@ class _BackInStockNotifyState extends ConsumerState<_BackInStockNotify> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 16),
+      padding: EdgeInsets.only(top: 16),
       child: Form(
         key: _formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Notify me when back in stock',
+              context.l10n.notifyMeWhenBackInStock,
               style: Theme.of(context).textTheme.titleSmall,
             ),
             Text(
@@ -622,22 +619,23 @@ class _BackInStockNotifyState extends ConsumerState<_BackInStockNotify> {
               'back-in-stock integration (see Bridge extensions docs).',
               style: Theme.of(context).textTheme.bodySmall,
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             TextFormField(
               controller: _email,
-              decoration: const InputDecoration(labelText: 'Email'),
+              decoration: InputDecoration(labelText: context.l10n.email),
               keyboardType: TextInputType.emailAddress,
+                    textDirection: TextDirection.ltr,
               validator: (v) {
                 final t = v?.trim() ?? '';
-                if (t.isEmpty) return 'Email required';
-                if (!t.contains('@')) return 'Invalid email';
+                if (t.isEmpty) return context.l10n.emailRequired;
+                if (!t.contains('@')) return context.l10n.invalidEmail;
                 return null;
               },
             ),
             CheckboxListTile(
               value: _consent,
               onChanged: (v) => setState(() => _consent = v ?? false),
-              title: const Text('I agree to receive back-in-stock emails'),
+              title: Text(context.l10n.iAgreeToReceiveBackInStockEmails),
               controlAffinity: ListTileControlAffinity.leading,
               contentPadding: EdgeInsets.zero,
             ),
@@ -659,7 +657,7 @@ class _BackInStockNotifyState extends ConsumerState<_BackInStockNotify> {
                           SnackBarHelper.showMessage(
                             context,
                             result['message']?.toString() ??
-                                'Signup recorded.',
+                                context.l10n.signupRecorded,
                           );
                         }
                       } on StoreFuseApiException catch (e) {
@@ -669,7 +667,7 @@ class _BackInStockNotifyState extends ConsumerState<_BackInStockNotify> {
                         if (mounted) setState(() => _submitting = false);
                       }
                     },
-              child: const Text('Notify me'),
+              child: Text(context.l10n.notifyMe),
             ),
           ],
         ),
@@ -721,10 +719,11 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
           ),
           TextFormField(
             controller: _controller,
-            decoration: const InputDecoration(labelText: 'Your review'),
+            decoration: InputDecoration(labelText: context.l10n.yourReview),
             maxLines: 3,
-            validator: (v) =>
-                (v == null || v.trim().length < 3) ? 'Min 3 characters' : null,
+            validator: (v) => (v == null || v.trim().length < 3)
+                ? context.l10n.min3Characters
+                : null,
           ),
           FilledButton(
             onPressed: _submitting
@@ -742,7 +741,10 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
                           );
                       if (context.mounted) {
                         if (!context.mounted) return;
-                        SnackBarHelper.showMessage(context, 'Review submitted');
+                        SnackBarHelper.showMessage(
+                          context,
+                          context.l10n.reviewSubmitted,
+                        );
                       }
                     } on StoreFuseApiException catch (e) {
                       if (!context.mounted) return;
@@ -751,7 +753,7 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
                       if (mounted) setState(() => _submitting = false);
                     }
                   },
-            child: const Text('Submit review'),
+            child: Text(context.l10n.submitReview),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,15 +8,15 @@ import '../../features/auth/auth_session_provider.dart';
 class GuestLoginPromptBanner extends ConsumerWidget {
   const GuestLoginPromptBanner({
     super.key,
-    this.title = 'Already have an account?',
-    this.message = 'Sign in for faster checkout, saved addresses, and order tracking.',
-    this.buttonLabel = 'Sign in',
+    this.title,
+    this.message,
+    this.buttonLabel,
     this.padding = const EdgeInsets.symmetric(vertical: 8),
   });
 
-  final String title;
-  final String message;
-  final String buttonLabel;
+  final String? title;
+  final String? message;
+  final String? buttonLabel;
   final EdgeInsetsGeometry padding;
 
   @override
@@ -52,7 +53,7 @@ class GuestLoginPromptBanner extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    title,
+                    title ?? context.l10n.alreadyHaveAnAccount,
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: colorScheme.onSurface,
@@ -60,7 +61,7 @@ class GuestLoginPromptBanner extends ConsumerWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    message,
+                    message ?? context.l10n.signInForFasterCheckoutSavedAddressesAndOrderTracking,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
@@ -76,7 +77,7 @@ class GuestLoginPromptBanner extends ConsumerWidget {
                 textStyle: const TextStyle(fontWeight: FontWeight.bold),
               ),
               onPressed: () => context.push('/auth/login'),
-              child: Text(buttonLabel),
+              child: Text(buttonLabel ?? context.l10n.signIn),
             ),
           ],
         ),

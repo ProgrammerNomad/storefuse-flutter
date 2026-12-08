@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,24 +27,24 @@ class _OrderListScreenState extends ConsumerState<OrderListScreen> {
 
     if (!loggedIn) {
       return AppScaffold(
-        title: 'Orders',
+        title: context.l10n.orders,
         body: Center(
           child: FilledButton(
             onPressed: () => context.push('/auth/login'),
-            child: const Text('Sign in to view orders'),
+            child: Text(context.l10n.signInToViewOrders),
           ),
         ),
       );
     }
 
     return AppScaffold(
-      title: 'Orders',
+      title: context.l10n.orders,
       body: RefreshIndicator(
         onRefresh: () async => _listKey.currentState?.refresh(),
         child: PaginatedListView(
           key: _listKey,
-          physics: const AlwaysScrollableScrollPhysics(),
-          emptyTitle: 'No orders yet',
+          physics: AlwaysScrollableScrollPhysics(),
+          emptyTitle: context.l10n.noOrdersYet,
           loadPage: (page) =>
               ref.read(ordersRepositoryProvider).listPage(page: page),
           itemBuilder: (context, o, _) {
@@ -57,7 +58,7 @@ class _OrderListScreenState extends ConsumerState<OrderListScreen> {
               }
             }
             return ListTile(
-              title: Text('Order #${o['number'] ?? id}'),
+              title: Text(context.l10n.orderNumber((o['number'] ?? id).toString())),
               subtitle: Text(
                 [
                   ?formattedDate,

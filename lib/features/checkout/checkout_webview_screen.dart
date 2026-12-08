@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -160,8 +161,9 @@ class _CheckoutWebViewScreenState extends ConsumerState<CheckoutWebViewScreen> {
       _verifying = false;
       if (mounted) {
         setState(
-          () => _error =
-              'We could not verify the order yet. Check your orders before trying again.',
+          () => _error = context
+              .l10n
+              .weCouldNotVerifyTheOrderYetCheckYourOrdersBeforeTryingAgain,
         );
       }
     }
@@ -177,16 +179,16 @@ class _CheckoutWebViewScreenState extends ConsumerState<CheckoutWebViewScreen> {
       }
     },
     child: Scaffold(
-    appBar: AppBar(title: const Text('Secure checkout')),
-    body: Column(
-      children: [
-        if (_progress < 100 || _verifying)
-          LinearProgressIndicator(value: _verifying ? null : _progress / 100),
-        if (_error != null)
-          Padding(padding: const EdgeInsets.all(16), child: Text(_error!)),
-        Expanded(child: WebViewWidget(controller: _controller)),
-      ],
+      appBar: AppBar(title: Text(context.l10n.secureCheckout)),
+      body: Column(
+        children: [
+          if (_progress < 100 || _verifying)
+            LinearProgressIndicator(value: _verifying ? null : _progress / 100),
+          if (_error != null)
+            Padding(padding: EdgeInsets.all(16), child: Text(_error!)),
+          Expanded(child: WebViewWidget(controller: _controller)),
+        ],
+      ),
     ),
-  ),
   );
 }

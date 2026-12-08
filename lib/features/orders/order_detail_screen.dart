@@ -1,3 +1,4 @@
+import '../../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -42,12 +43,12 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'Order',
+      title: context.l10n.order,
       body: FutureBuilder<JsonMap>(
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
             return ErrorView(
@@ -65,13 +66,13 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
               ) ??
               {};
           return ListView(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16),
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Order #${order.number}',
+                    context.l10n.orderNumber(order.number.toString()),
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   OrderStatusBadge(status: order.status ?? ''),
@@ -79,7 +80,7 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
               ),
               if (order.dateCreated != null)
                 Padding(
-                  padding: const EdgeInsets.only(top: 4),
+                  padding: EdgeInsets.only(top: 4),
                   child: Text(
                     order.dateCreated!,
                     style: Theme.of(context).textTheme.bodySmall,
@@ -91,37 +92,43 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
               ),
               if (order.totalFormatted != null)
                 Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: EdgeInsets.only(top: 8),
                   child: Text(
-                    'Total: ${order.totalFormatted}',
+                    context.l10n.formattedTotal(order.totalFormatted ?? ""),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-              const SizedBox(height: 16),
-              Text('Items', style: Theme.of(context).textTheme.titleMedium),
+              SizedBox(height: 16),
+              Text(
+                context.l10n.items,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               ...order.lineItems.map(
                 (line) => ListTile(
                   title: Text(line.name),
-                  subtitle: Text('Qty ${line.quantity}'),
+                  subtitle: Text(context.l10n.quantityValue(line.quantity.toString())),
                   trailing: Text(line.totalFormatted ?? ''),
                 ),
               ),
               if (order.billing != null) ...[
-                const SizedBox(height: 16),
-                Text('Billing', style: Theme.of(context).textTheme.titleMedium),
+                SizedBox(height: 16),
+                Text(
+                  context.l10n.billing,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 Text(_formatAddress(order.billing!)),
               ],
               if (order.shipping != null) ...[
-                const SizedBox(height: 16),
+                SizedBox(height: 16),
                 Text(
-                  'Shipping',
+                  context.l10n.shipping,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 Text(_formatAddress(order.shipping!)),
               ],
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -131,9 +138,10 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
                       onPressed: () async {
                         final ok = await showConfirmDialog(
                           context,
-                          title: 'Cancel order?',
-                          message:
-                              'This will request cancellation for this order.',
+                          title: context.l10n.cancelOrder,
+                          message: context
+                              .l10n
+                              .thisWillRequestCancellationForThisOrder,
                         );
                         if (!ok || !context.mounted) return;
                         try {
@@ -146,7 +154,7 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
                           SnackBarHelper.showException(context, e);
                         }
                       },
-                      child: const Text('Cancel'),
+                      child: Text(context.l10n.cancel),
                     ),
                   OutlinedButton(
                     onPressed: () async {
@@ -158,14 +166,14 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
                         if (!context.mounted) return;
                         SnackBarHelper.showMessage(
                           context,
-                          'Items added to cart',
+                          context.l10n.itemsAddedToCart,
                         );
                       } on StoreFuseApiException catch (e) {
                         if (!context.mounted) return;
                         SnackBarHelper.showException(context, e);
                       }
                     },
-                    child: const Text('Reorder'),
+                    child: Text(context.l10n.reorder),
                   ),
                   if (features['returns'] == true &&
                       order.status == 'completed')
@@ -180,14 +188,14 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
                           if (!context.mounted) return;
                           SnackBarHelper.showMessage(
                             context,
-                            'Return requested',
+                            context.l10n.returnRequested,
                           );
                         } on StoreFuseApiException catch (e) {
                           if (!context.mounted) return;
                           SnackBarHelper.showException(context, e);
                         }
                       },
-                      child: const Text('Return'),
+                      child: Text(context.l10n.returnOrder),
                     ),
                   if (features['invoice_download'] == true)
                     OutlinedButton(
@@ -205,7 +213,7 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
                               if (!context.mounted) return;
                               SnackBarHelper.showMessage(
                                 context,
-                                'Invoice not available.',
+                                context.l10n.invoiceNotAvailable,
                               );
                             }
                             return;
@@ -222,7 +230,7 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
                           SnackBarHelper.showException(context, e);
                         }
                       },
-                      child: const Text('Invoice'),
+                      child: Text(context.l10n.invoice),
                     ),
                   OutlinedButton(
                     onPressed: () async {
@@ -240,37 +248,44 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
                         final number =
                             t['tracking_number']?.toString() ??
                             t['number']?.toString();
-                        final hasData = (carrier != null && carrier.isNotEmpty) ||
+                        final hasData =
+                            (carrier != null && carrier.isNotEmpty) ||
                             (number != null && number.isNotEmpty) ||
                             (url != null && url.isNotEmpty);
 
                         await showDialog<void>(
                           context: context,
                           builder: (_) => AlertDialog(
-                            title: const Text('Order Tracking'),
+                            title: Text(context.l10n.orderTracking),
                             content: Column(
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 if (carrier != null && carrier.isNotEmpty) ...[
                                   Text(
-                                    'Carrier: $carrier',
-                                    style: const TextStyle(fontWeight: FontWeight.bold),
+                                    context.l10n.carrierValue(carrier),
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
-                                  const SizedBox(height: 8),
+                                  SizedBox(height: 8),
                                 ],
                                 if (number != null && number.isNotEmpty) ...[
-                                  Text('Tracking Number: $number'),
-                                  const SizedBox(height: 8),
+                                  Text('${context.l10n.tracking}: $number'),
+                                  SizedBox(height: 8),
                                 ],
                                 if (!hasData)
-                                  const Text('Tracking information is not available yet.'),
+                                  Text(
+                                    context
+                                        .l10n
+                                        .trackingInformationIsNotAvailableYet,
+                                  ),
                               ],
                             ),
                             actions: [
                               TextButton(
                                 onPressed: () => Navigator.pop(context),
-                                child: const Text('Close'),
+                                child: Text(context.l10n.close),
                               ),
                               if (url != null && url.isNotEmpty)
                                 FilledButton(
@@ -283,7 +298,7 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
                                       );
                                     }
                                   },
-                                  child: const Text('Track Package'),
+                                  child: Text(context.l10n.trackPackage),
                                 ),
                             ],
                           ),
@@ -293,7 +308,7 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
                         SnackBarHelper.showException(context, e);
                       }
                     },
-                    child: const Text('Tracking'),
+                    child: Text(context.l10n.tracking),
                   ),
                 ],
               ),
@@ -320,26 +335,27 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
     ].whereType<String>().where((s) => s.isNotEmpty).join(', ');
   }
 
-
   Future<String?> _promptReturnReason(BuildContext context) async {
     final controller = TextEditingController();
     final result = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Return reason'),
+        title: Text(context.l10n.returnReason),
         content: TextField(
           controller: controller,
-          decoration: const InputDecoration(hintText: 'Why are you returning?'),
+          decoration: InputDecoration(
+            hintText: context.l10n.whyAreYouReturning,
+          ),
           maxLines: 3,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Submit'),
+            child: Text(context.l10n.submit),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import '../l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -29,6 +30,7 @@ import '../features/account/change_password_screen.dart';
 import '../features/account/edit_profile_screen.dart';
 import '../features/settings/about_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/settings/localized_catalog.dart';
 import 'main_shell.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -47,16 +49,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/unavailable',
         builder: (context, state) => Scaffold(
-          appBar: AppBar(title: const Text('Unavailable')),
+          appBar: AppBar(title: Text(context.l10n.unavailable)),
           body: Center(
             child: FilledButton(
               onPressed: () => context.go('/home'),
-              child: const Text('This feature is unavailable. Return home'),
+              child: Text(context.l10n.thisFeatureIsUnavailableReturnHome),
             ),
           ),
         ),
       ),
-      GoRoute(path: '/', builder: (_, _) => const SplashScreen()),
+      GoRoute(path: '/', builder: (_, _) => SplashScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return MainShell(navigationShell: navigationShell);
@@ -67,11 +69,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/home',
-                builder: (_, _) => const HomeScreen(),
+                builder: (_, _) => LocalizedCatalog(child: HomeScreen()),
                 routes: [
                   GoRoute(
                     path: 'posts',
-                    builder: (_, _) => const PostsScreen(),
+                    builder: (_, _) => PostsScreen(),
                     routes: [
                       GoRoute(
                         path: ':slug',
@@ -90,31 +92,40 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/products',
-                builder: (_, _) => const ProductListScreen(),
+                builder: (_, _) => LocalizedCatalog(child: ProductListScreen()),
                 routes: [
                   GoRoute(
                     path: ':slug',
-                    builder: (_, state) => ProductDetailScreen(
-                      slug: state.pathParameters['slug']!,
+                    builder: (_, state) => LocalizedCatalog(
+                      child: ProductDetailScreen(
+                        slug: state.pathParameters['slug']!,
+                      ),
                     ),
                   ),
                 ],
               ),
               GoRoute(
                 path: '/categories',
-                builder: (_, _) => const CategoryListScreen(),
+                builder: (_, _) =>
+                    LocalizedCatalog(child: CategoryListScreen()),
               ),
               GoRoute(
                 path: '/categories/:slug',
-                builder: (_, state) =>
-                    CategoryDetailScreen(slug: state.pathParameters['slug']!),
+                builder: (_, state) => LocalizedCatalog(
+                  child: CategoryDetailScreen(
+                    slug: state.pathParameters['slug']!,
+                  ),
+                ),
               ),
             ],
           ),
           StatefulShellBranch(
             navigatorKey: _searchNavKey,
             routes: [
-              GoRoute(path: '/search', builder: (_, _) => const SearchScreen()),
+              GoRoute(
+                path: '/search',
+                builder: (_, _) => LocalizedCatalog(child: SearchScreen()),
+              ),
             ],
           ),
           StatefulShellBranch(
@@ -122,11 +133,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/cart',
-                builder: (_, _) => const CartScreen(),
+                builder: (_, _) => CartScreen(),
                 routes: [
                   GoRoute(
                     path: 'checkout',
-                    builder: (_, _) => const CheckoutScreen(),
+                    builder: (_, _) => CheckoutScreen(),
                   ),
                 ],
               ),
@@ -137,34 +148,31 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/account',
-                builder: (_, _) => const AccountScreen(),
+                builder: (_, _) => AccountScreen(),
                 routes: [
                   GoRoute(
                     path: 'edit-profile',
-                    builder: (_, _) => const EditProfileScreen(),
+                    builder: (_, _) => EditProfileScreen(),
                   ),
                   GoRoute(
                     path: 'change-password',
-                    builder: (_, _) => const ChangePasswordScreen(),
+                    builder: (_, _) => ChangePasswordScreen(),
                   ),
                   GoRoute(
                     path: 'addresses',
-                    builder: (_, _) => const AddressesScreen(),
+                    builder: (_, _) => AddressesScreen(),
                   ),
                   GoRoute(
                     path: 'wishlist',
-                    builder: (_, _) => const WishlistScreen(),
+                    builder: (_, _) => WishlistScreen(),
                   ),
                   GoRoute(
                     path: 'downloads',
-                    builder: (_, _) => const DownloadsScreen(),
+                    builder: (_, _) => DownloadsScreen(),
                   ),
                 ],
               ),
-              GoRoute(
-                path: '/orders',
-                builder: (_, _) => const OrderListScreen(),
-              ),
+              GoRoute(path: '/orders', builder: (_, _) => OrderListScreen()),
               GoRoute(
                 path: '/orders/:id',
                 builder: (_, state) {
@@ -193,16 +201,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         redirect: (_, state) => '/home/posts/${state.pathParameters['slug']}',
       ),
       GoRoute(path: '/checkout', redirect: (_, _) => '/cart/checkout'),
-      GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
-      GoRoute(path: '/settings/about', builder: (_, _) => const AboutScreen()),
-      GoRoute(path: '/auth/login', builder: (_, _) => const LoginScreen()),
-      GoRoute(
-        path: '/auth/register',
-        builder: (_, _) => const RegisterScreen(),
-      ),
+      GoRoute(path: '/settings', builder: (_, _) => SettingsScreen()),
+      GoRoute(path: '/settings/about', builder: (_, _) => AboutScreen()),
+      GoRoute(path: '/auth/login', builder: (_, _) => LoginScreen()),
+      GoRoute(path: '/auth/register', builder: (_, _) => RegisterScreen()),
       GoRoute(
         path: '/auth/forgot-password',
-        builder: (_, _) => const ForgotPasswordScreen(),
+        builder: (_, _) => ForgotPasswordScreen(),
       ),
       GoRoute(
         path: '/auth/reset-password',
